@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>單字練功坊 ｜ Level 3 Unit 01</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#232946;
+    --ink-soft:#5b6180;
+    --paper:#eef0f7;
+    --card:#ffffff;
+    --violet:#6c5ce7;
+    --violet-deep:#4b3fc4;
+    --coral:#ff7a59;
+    --mint:#1fb884;
+    --amber:#f5a623;
+    --line:#e2e4ef;
+    --shadow:0 10px 30px rgba(35,41,70,.10);
+    --shadow-lg:0 18px 46px rgba(35,41,70,.18);
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent;}
+  body{
+    font-family:"Noto Sans TC",system-ui,-apple-system,sans-serif;
+    background:
+      radial-gradient(1100px 500px at 12% -8%, #e7e3ff 0%, transparent 55%),
+      radial-gradient(900px 460px at 100% 0%, #ffe6dd 0%, transparent 50%),
+      var(--paper);
+    color:var(--ink);
+    min-height:100vh;
+    -webkit-font-smoothing:antialiased;
+  }
+  .en{font-family:"Fredoka","Noto Sans TC",sans-serif;}
+  .wrap{max-width:820px;margin:0 auto;padding:20px 18px 120px;}
+
+  /* header */
+  header{padding:14px 4px 8px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .logo{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;
+    background:linear-gradient(140deg,var(--violet),var(--coral));color:#fff;font-size:26px;
+    box-shadow:var(--shadow);}
+  .brand h1{font-size:23px;font-weight:900;letter-spacing:.3px;}
+  .brand p{font-size:14.5px;color:var(--ink-soft);margin-top:2px;}
+
+  /* progress bar top */
+  .topstat{margin-top:16px;background:var(--card);border-radius:20px;padding:16px 18px;
+    box-shadow:var(--shadow);display:flex;align-items:center;gap:16px;}
+  .ring{--p:0;width:64px;height:64px;border-radius:50%;flex:none;
+    background:conic-gradient(var(--mint) calc(var(--p)*1%), #e8eaf3 0);
+    display:grid;place-items:center;position:relative;}
+  .ring::before{content:"";position:absolute;inset:7px;background:var(--card);border-radius:50%;}
+  .ring b{position:relative;font-family:"Fredoka";font-size:18px;color:var(--mint);}
+  .topstat .txt{flex:1;}
+  .topstat .txt b{font-size:17px;}
+  .topstat .txt span{display:block;font-size:14.5px;color:var(--ink-soft);margin-top:3px;}
+  .mini{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;}
+  .pill{font-size:13.5px;padding:3px 10px;border-radius:999px;background:#f0f1f8;color:var(--ink-soft);font-weight:500;}
+  .pill.g{background:#e3f7ef;color:var(--mint);}
+  .pill.y{background:#fdf1dc;color:#c98213;}
+
+  /* tabs */
+  nav.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:16px;z-index:40;
+    background:var(--ink);border-radius:20px;padding:6px;display:flex;gap:4px;
+    box-shadow:var(--shadow-lg);width:min(92%,420px);}
+  nav.tabs button{flex:1;border:0;background:transparent;color:#b9bde0;font-weight:700;
+    font-size:15px;padding:11px 4px;border-radius:15px;cursor:pointer;font-family:inherit;
+    display:flex;flex-direction:column;align-items:center;gap:3px;transition:.2s;}
+  nav.tabs button .ic{font-size:19px;}
+  nav.tabs button.on{background:linear-gradient(140deg,var(--violet),var(--violet-deep));color:#fff;}
+
+  section{display:none;margin-top:18px;animation:fade .35s ease;}
+  section.on{display:block;}
+  @keyframes fade{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:none;}}
+
+  /* filters */
+  .filters{background:var(--card);border-radius:18px;padding:12px;box-shadow:var(--shadow);margin-bottom:14px;}
+  .search{display:flex;align-items:center;gap:8px;background:#f2f3fa;border-radius:12px;padding:9px 12px;}
+  .search input{border:0;background:transparent;flex:1;font-size:17px;font-family:inherit;color:var(--ink);outline:none;}
+  .search span{font-size:18px;color:var(--ink-soft);}
+  .chips{display:flex;gap:7px;overflow-x:auto;padding:11px 2px 3px;scrollbar-width:none;}
+  .chips::-webkit-scrollbar{display:none;}
+  .chip{white-space:nowrap;border:1.5px solid var(--line);background:#fff;color:var(--ink-soft);
+    font-size:14.5px;font-weight:600;padding:6px 13px;border-radius:999px;cursor:pointer;font-family:inherit;transition:.15s;}
+  .chip.on{background:var(--violet);border-color:var(--violet);color:#fff;}
+  .statuswrap{display:flex;gap:7px;margin-top:9px;}
+  .sbtn{flex:1;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:8px;
+    font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;color:var(--ink-soft);transition:.15s;}
+  .sbtn.on{background:var(--ink);color:#fff;border-color:var(--ink);}
+
+  /* flashcard */
+  .deckinfo{display:flex;justify-content:space-between;align-items:center;padding:2px 6px 12px;}
+  .deckinfo .count{font-size:15px;color:var(--ink-soft);font-weight:600;}
+  .deckinfo .nav{display:flex;gap:8px;}
+  .deckinfo .nav button{border:0;width:38px;height:38px;border-radius:12px;background:var(--card);
+    box-shadow:var(--shadow);font-size:18px;cursor:pointer;color:var(--ink);}
+  .scene{perspective:1400px;}
+  .card{position:relative;width:100%;min-height:340px;transform-style:preserve-3d;
+    transition:transform .55s cubic-bezier(.4,.2,.2,1);cursor:pointer;}
+  .card.flipped{transform:rotateY(180deg);}
+  .face{position:absolute;inset:0;backface-visibility:hidden;border-radius:26px;
+    background:var(--card);box-shadow:var(--shadow-lg);padding:26px;display:flex;flex-direction:column;}
+  .face.back{transform:rotateY(180deg);}
+  .tagrow{display:flex;justify-content:space-between;align-items:center;}
+  .gtag{font-size:13.5px;font-weight:700;color:var(--violet);background:#efedff;padding:4px 11px;border-radius:999px;}
+  .ttag{font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;}
+  .ttag.head{background:#fff0eb;color:var(--coral);}
+  .ttag.deriv{background:#e7f6ff;color:#2a8fc7;}
+  .ttag.syn{background:#eef7ec;color:#4a9d3e;}
+  .front .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px;}
+  .word{font-family:"Fredoka";font-size:clamp(36px,9vw,54px);font-weight:600;line-height:1.05;color:var(--ink);word-break:break-word;}
+  .kk{font-size:21px;color:var(--ink-soft);letter-spacing:.5px;}
+  .speak{border:0;background:linear-gradient(140deg,var(--coral),#ff9776);color:#fff;
+    font-family:inherit;font-weight:700;font-size:16px;padding:11px 20px;border-radius:999px;
+    display:inline-flex;align-items:center;gap:8px;cursor:pointer;box-shadow:0 8px 20px rgba(255,122,89,.35);}
+  .speak:active{transform:scale(.96);}
+  .hint{text-align:center;font-size:14.5px;color:#a7abc7;margin-top:6px;}
+  .back .center{flex:1;display:flex;flex-direction:column;justify-content:center;gap:16px;}
+  .pos{font-size:16px;color:var(--violet);font-weight:700;}
+  .zh{font-size:28px;font-weight:900;line-height:1.35;}
+  .tipbox{background:#f6f5ff;border:1.5px dashed #d8d3ff;border-radius:16px;padding:14px 15px;}
+  .tipbox .lbl{font-size:14px;font-weight:800;color:var(--violet-deep);display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  .tipbox p{font-size:16.5px;line-height:1.65;color:var(--ink);}
+  .markrow{display:flex;gap:10px;margin-top:16px;}
+  .markrow button{flex:1;border:0;border-radius:14px;padding:13px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;transition:.15s;}
+  .know{background:#e3f7ef;color:var(--mint);}
+  .know.on{background:var(--mint);color:#fff;}
+  .learn{background:#fdf1dc;color:#c98213;}
+  .learn.on{background:var(--amber);color:#fff;}
+
+  .empty{text-align:center;padding:60px 20px;color:var(--ink-soft);}
+  .empty .big{font-size:42px;margin-bottom:10px;}
+
+  /* quiz */
+  .qsetup{background:var(--card);border-radius:22px;box-shadow:var(--shadow);padding:22px;text-align:center;}
+  .qsetup h2{font-size:22px;font-weight:900;margin-bottom:6px;}
+  .qsetup>p{font-size:15.5px;color:var(--ink-soft);margin-bottom:18px;}
+  .qmode{display:grid;gap:10px;margin-bottom:18px;}
+  .qmode button{border:1.5px solid var(--line);background:#fff;border-radius:15px;padding:15px;
+    text-align:left;cursor:pointer;font-family:inherit;display:flex;align-items:center;gap:13px;transition:.15s;}
+  .qmode button.on{border-color:var(--violet);background:#f6f5ff;}
+  .qmode .qi{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--violet),var(--coral));
+    color:#fff;display:grid;place-items:center;font-size:22px;flex:none;}
+  .qmode b{font-size:17px;display:block;}
+  .qmode small{font-size:14px;color:var(--ink-soft);}
+  .qscope{font-size:14.5px;color:var(--ink-soft);margin-bottom:14px;}
+  .qscope select{font-family:inherit;font-size:15px;padding:7px 10px;border-radius:10px;border:1.5px solid var(--line);color:var(--ink);background:#fff;margin-left:6px;}
+  .startq{width:100%;border:0;border-radius:15px;padding:15px;font-family:inherit;font-weight:800;font-size:18px;
+    color:#fff;background:linear-gradient(140deg,var(--violet),var(--violet-deep));cursor:pointer;box-shadow:var(--shadow);}
+  .startq:disabled{opacity:.5;cursor:not-allowed;}
+
+  .qplay{background:var(--card);border-radius:22px;box-shadow:var(--shadow-lg);padding:22px;}
+  .qtop{display:flex;justify-content:space-between;align-items:center;font-size:14.5px;color:var(--ink-soft);font-weight:600;margin-bottom:6px;}
+  .qbar{height:7px;background:#eceef7;border-radius:99px;overflow:hidden;margin-bottom:20px;}
+  .qbar i{display:block;height:100%;background:linear-gradient(90deg,var(--violet),var(--coral));transition:width .3s;}
+  .qprompt{text-align:center;margin-bottom:20px;}
+  .qprompt .qword{font-family:"Fredoka";font-size:36px;font-weight:600;}
+  .qprompt .qkk{font-size:18px;color:var(--ink-soft);margin-top:6px;}
+  .qprompt .qzh{font-size:28px;font-weight:900;}
+  .qprompt .qask{font-size:15px;color:var(--ink-soft);margin-top:10px;}
+  .qspeak{border:0;background:#fff0eb;color:var(--coral);font-family:inherit;font-weight:700;font-size:15px;
+    padding:8px 16px;border-radius:999px;cursor:pointer;margin-top:12px;}
+  .opts{display:grid;gap:10px;}
+  .opt{border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:14px 16px;font-family:inherit;
+    font-size:18px;text-align:left;cursor:pointer;transition:.15s;color:var(--ink);}
+  .opt.en{font-family:"Fredoka";}
+  .opt:hover{border-color:var(--violet);}
+  .opt.correct{background:#e3f7ef;border-color:var(--mint);color:var(--mint);font-weight:700;}
+  .opt.wrong{background:#fdeaea;border-color:#e56767;color:#d24b4b;}
+  .opt:disabled{cursor:default;}
+  .spellwrap{display:flex;flex-direction:column;gap:12px;}
+  .spellwrap input{border:2px solid var(--line);border-radius:14px;padding:15px;font-size:22px;
+    font-family:"Fredoka";text-align:center;letter-spacing:2px;outline:none;}
+  .spellwrap input:focus{border-color:var(--violet);}
+  .spellhint{font-size:15px;color:var(--ink-soft);text-align:center;}
+  .qnext{width:100%;border:0;border-radius:14px;padding:14px;font-family:inherit;font-weight:800;font-size:17px;
+    color:#fff;background:var(--ink);cursor:pointer;margin-top:16px;display:none;}
+  .qnext.show{display:block;}
+  .feedback{text-align:center;font-weight:800;font-size:17px;margin-top:14px;min-height:22px;}
+
+  .result{text-align:center;padding:14px 6px;}
+  .result .score{font-family:"Fredoka";font-size:58px;font-weight:700;color:var(--violet);}
+  .result .rmsg{font-size:18px;font-weight:800;margin:4px 0 6px;}
+  .result .rsub{font-size:15px;color:var(--ink-soft);margin-bottom:20px;}
+  .result .again{display:flex;gap:10px;}
+  .result .again button{flex:1;border:0;border-radius:14px;padding:14px;font-family:inherit;font-weight:800;font-size:16px;cursor:pointer;}
+  .r1{background:linear-gradient(140deg,var(--violet),var(--violet-deep));color:#fff;}
+  .r2{background:#f0f1f8;color:var(--ink);}
+
+  /* progress page */
+  .pcard{background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:20px;margin-bottom:14px;}
+  .pcard h3{font-size:18px;font-weight:900;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+  .stat3{display:flex;gap:10px;text-align:center;}
+  .stat3 div{flex:1;background:#f7f8fc;border-radius:14px;padding:14px 6px;}
+  .stat3 b{font-family:"Fredoka";font-size:32px;display:block;}
+  .stat3 .g b{color:var(--mint);}
+  .stat3 .y b{color:var(--amber);}
+  .stat3 .n b{color:var(--ink-soft);}
+  .stat3 small{font-size:14px;color:var(--ink-soft);}
+  .grouplist{display:flex;flex-direction:column;gap:9px;}
+  .grow{display:flex;align-items:center;gap:11px;}
+  .grow .gn{font-size:14.5px;font-weight:700;color:var(--ink-soft);width:96px;flex:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .grow .gbar{flex:1;height:9px;background:#eceef7;border-radius:99px;overflow:hidden;}
+  .grow .gbar i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),#59d6a9);}
+  .grow .gp{font-size:14px;color:var(--ink-soft);width:38px;text-align:right;flex:none;}
+  .wlist{display:flex;flex-wrap:wrap;gap:8px;}
+  .wtag{font-size:15px;font-weight:600;background:#fdf1dc;color:#c98213;padding:6px 12px;border-radius:10px;}
+  .reset{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:12px;
+    font-family:inherit;font-weight:700;font-size:15px;color:var(--ink-soft);cursor:pointer;margin-top:6px;}
+  .footnote{text-align:center;font-size:13.5px;color:#a7abc7;padding:20px 10px 0;line-height:1.7;}
+  #unitChips{padding-bottom:2px;}
+  #unitChips .chip.on{background:var(--coral);border-color:var(--coral);color:#fff;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">📚</div>
+      <div>
+        <h1>單字練功坊</h1>
+        <p>Level 3 ｜ Unit 01–03（＋U4 部分）</p>
+      </div>
+    </div>
+  </header>
+
+  <div class="topstat">
+    <div class="ring" id="ring"><b id="ringPct">0%</b></div>
+    <div class="txt">
+      <b id="statMain">開始背單字吧！</b>
+      <span id="statSub">點卡片翻面看中文和記憶技巧，右下角切換功能</span>
+      <div class="mini">
+        <span class="pill">共 <b id="pTotal">0</b> 字</span>
+        <span class="pill g">已學會 <b id="pKnow">0</b></span>
+        <span class="pill y">要加強 <b id="pLearn">0</b></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FLASHCARD -->
+  <section id="sec-card" class="on">
+    <div class="filters">
+      <div class="search">
+        <span>🔍</span>
+        <input id="searchInput" type="text" placeholder="搜尋單字或中文…" />
+      </div>
+      <div class="chips" id="unitChips"></div>
+      <div class="chips" id="groupChips"></div>
+      <div class="statuswrap">
+        <button class="sbtn on" data-st="all">全部</button>
+        <button class="sbtn" data-st="learn">只看要加強</button>
+        <button class="sbtn" data-st="new">只看還沒背</button>
+      </div>
+    </div>
+
+    <div class="deckinfo">
+      <span class="count" id="deckCount">0 / 0</span>
+      <div class="nav">
+        <button id="prevBtn">‹</button>
+        <button id="shuffleBtn" title="隨機">🔀</button>
+        <button id="nextBtn">›</button>
+      </div>
+    </div>
+
+    <div id="deckArea"></div>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="sec-quiz">
+    <div id="quizSetup" class="qsetup">
+      <h2>來測驗一下 💪</h2>
+      <p>選一種題型，看看哪些字真的記住了</p>
+      <div class="qmode" id="qmodes">
+        <button data-m="zh2en" class="on"><span class="qi">🇹🇼</span><span><b>中翻英（選擇）</b><small>看中文，選出正確的英文單字</small></span></button>
+        <button data-m="en2zh"><span class="qi">🔤</span><span><b>英翻中（選擇）</b><small>看英文，選出正確的中文意思</small></span></button>
+        <button data-m="spell"><span class="qi">✍️</span><span><b>拼字填空</b><small>看中文和音標，把單字拼出來</small></span></button>
+      </div>
+      <div class="qscope">測驗範圍：
+        <select id="quizScope"></select>
+      </div>
+      <button class="startq" id="startQuiz">開始測驗</button>
+    </div>
+
+    <div id="quizPlay" class="qplay" style="display:none;">
+      <div class="qtop"><span id="qProgress">第 1 題 / 共 10 題</span><span id="qScoreLive">答對 0</span></div>
+      <div class="qbar"><i id="qBarFill" style="width:0%"></i></div>
+      <div id="qBody"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <button class="qnext" id="qNext">下一題 ›</button>
+    </div>
+
+    <div id="quizResult" class="qplay" style="display:none;">
+      <div class="result">
+        <div class="score" id="rScore">0/10</div>
+        <div class="rmsg" id="rMsg"></div>
+        <div class="rsub" id="rSub"></div>
+        <div class="again">
+          <button class="r1" id="rRetry">再測一次</button>
+          <button class="r2" id="rBack">回設定</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROGRESS -->
+  <section id="sec-prog">
+    <div class="pcard">
+      <h3>📊 學習總覽</h3>
+      <div class="stat3">
+        <div class="g"><b id="ovKnow">0</b><small>已學會</small></div>
+        <div class="y"><b id="ovLearn">0</b><small>要加強</small></div>
+        <div class="n"><b id="ovNew">0</b><small>還沒背</small></div>
+      </div>
+    </div>
+    <div class="pcard">
+      <h3>🗂️ 各組進度</h3>
+      <div class="grouplist" id="groupProg"></div>
+    </div>
+    <div class="pcard">
+      <h3>⚠️ 標記「要加強」的字</h3>
+      <div class="wlist" id="learnList"><p style="font-size:15px;color:#a7abc7;">目前沒有，繼續加油！</p></div>
+    </div>
+    <button class="reset" id="resetBtn">清除所有進度紀錄</button>
+    <p class="footnote">
+      進度會存在這台裝置的瀏覽器裡，下次打開還在。<br>
+      目前收錄 Unit 01～03，之後補上其他頁會一起加進來。
+    </p>
+  </section>
+</div>
+
+<nav class="tabs">
+  <button data-tab="card" class="on"><span class="ic">🗂️</span>單字卡</button>
+  <button data-tab="quiz"><span class="ic">✏️</span>測驗</button>
+  <button data-tab="prog"><span class="ic">📈</span>我的進度</button>
+</nav>
+
+<script>
+/* ---------- 單字資料（Level 3 Unit 01・第 1～26 組） ---------- */
+const GROUPS = [
+ "U1｜1 unite","U1｜2 remain","U1｜3 probable","U1｜4 situation","U1｜5 determine","U1｜6 rate","U1｜7 political","U1｜8 process","U1｜9 majority","U1｜10 property","U1｜11 opportunity","U1｜12 actually","U1｜13 recognize","U1｜14 enjoyable","U1｜15 unique","U1｜16 wed","U1｜17 tough","U1｜18 hire","U1｜19 homesick","U1｜20 invitation","U1｜21 jealous","U1｜22 fright","U1｜23 locate","U1｜24 costly","U1｜25 mostly","U1｜26 lately","U1｜27 besides","U1｜28 career","U1｜★ 職業相關字","U2｜1 permit","U2｜2 volume","U2｜3 represent","U2｜4 attitude","U2｜5 reduce","U2｜6 fake","U2｜7 religious","U2｜8 strength","U2｜9 vary","U2｜10 product","U2｜11 imagination","U2｜12 prevent","U2｜13 response","U2｜14 perform","U2｜15 technique","U2｜16 normal","U2｜17 committee","U2｜18 achieve","U2｜19 immediate","U2｜20 magical","U2｜21 expectation","U2｜22 ongoing","U2｜23 semester","U2｜24 pepper","U2｜25 colorful","U2｜★ -ful 情緒形容詞","U3｜1 react","U3｜2 fund","U3｜3 audience","U3｜4 moral","U3｜5 announce","U3｜6 theory","U3｜7 skate","U3｜8 structure","U3｜9 staff","U3｜10 suffer","U3｜11 spite","U3｜12 lifestyle","U3｜13 somehow","U3｜14 original","U3｜15 additional","U3｜16 advantage","U3｜17 specific","U3｜18 destroy","U3｜19 column","U3｜20 mission","U3｜21 reveal","U3｜22 tropical","U3｜23 agriculture","U3｜24 drag","U3｜25 drugstore","U3｜26 tasty","U3｜27 weapon","U3｜28 anxious","U3｜29 flash","U3｜30 naked","U3｜31 sink","U3｜32 passenger","U3｜33 lock","U3｜34 juicy","U3｜35 neat","U4｜skinny / downtown 等（部分）"
+];
+// type: head 主單字 / deriv 衍生字 / syn 同/反義字
+const VOCAB = [
+ // 1 unite
+ {g:1,t:"head", w:"unite", kk:"[ ju`naɪt ]", pos:"vt. & vi.", zh:"使聯合；團結", tip:"uni = 「一」（如 United Nations 聯合國）。把大家變成「一個」→ 團結。"},
+ {g:1,t:"deriv",w:"unit", kk:"[ `junɪt ]", pos:"n.", zh:"單位", tip:"uni（一）+ t → 「一」個單位。"},
+ {g:1,t:"deriv",w:"unify", kk:"[ `junə,faɪ ]", pos:"vt.", zh:"統整；統一", tip:"uni（一）+ fy（使⋯化）→ 使合而為一。"},
+ {g:1,t:"deriv",w:"united", kk:"[ ju`naɪtɪd ]", pos:"a.", zh:"團結的", tip:"unite 的過去分詞當形容詞。美國 = the United States（合眾國）。"},
+ {g:1,t:"deriv",w:"unity", kk:"[ `junətɪ ]", pos:"n.", zh:"一致；團結（不可數）", tip:"uni（一）+ ty → 合而為「一」的狀態。"},
+ {g:1,t:"syn",  w:"teamwork", kk:"[ `tim,wɝk ]", pos:"n.", zh:"團隊合作", tip:"team（隊）+ work（工作）＝ 團隊合作。"},
+ {g:1,t:"deriv",w:"union", kk:"[ `junjən ]", pos:"n.", zh:"工會；聯合", tip:"uni（一）→ 大家聯合成一個組織，如 labor union 勞工工會。"},
+ {g:1,t:"deriv",w:"reunion", kk:"[ ri`junjən ]", pos:"n.", zh:"重聚，團圓", tip:"re（再）+ union（結合）→ 「再」次相聚 = 團圓。"},
+ // 2 remain
+ {g:2,t:"head", w:"remain", kk:"[ rɪ`men ]", pos:"vi.", zh:"繼續存在；仍是", tip:"re（back）+ main（留下）→ 留著不走 = 仍然、依舊。後面接名詞或形容詞當補語。"},
+ {g:2,t:"deriv",w:"remaining", kk:"[ rɪ`menɪŋ ]", pos:"a.", zh:"剩下的", tip:"remain + ing → 還「留著」的 = 剩下的。"},
+ {g:2,t:"syn",  w:"stay", kk:"[ ste ]", pos:"vi.", zh:"仍保持是；停留", tip:"「站著」不動 → 停留、維持某狀態。"},
+ {g:2,t:"deriv",w:"remains", kk:"[ rɪ`menz ]", pos:"n.", zh:"遺跡；遺體（恆用複數）", tip:"留下來的東西 = 遺跡；委婉指「遺體」。永遠加 s。"},
+ // 3 probable
+ {g:3,t:"head", w:"probable", kk:"[ `prɑbəbḷ ]", pos:"a.", zh:"很可能的", tip:"prob = prove（證明）。能被證明的 → 很有可能。常用 It is probable that…"},
+ {g:3,t:"deriv",w:"probably", kk:"[ `prɑbəblɪ ]", pos:"adv.", zh:"很可能，或許", tip:"probable 的副詞，講話很常用：probably 大概、八成。"},
+ {g:3,t:"syn",  w:"likely", kk:"[ `laɪklɪ ]", pos:"a.", zh:"很可能的", tip:"like（像）+ ly → 「像」是會發生 = 很可能的。"},
+ {g:3,t:"deriv",w:"probability", kk:"[ ,prɑbə`bɪlətɪ ]", pos:"n.", zh:"可能性", tip:"probable 的名詞，數學課的「機率」也是這個字。"},
+ {g:3,t:"syn",  w:"likelihood", kk:"[ `laɪklɪ,hʊd ]", pos:"n.", zh:"可能性", tip:"likely + hood（狀態）→ 可能發生的程度。"},
+ // 4 situation
+ {g:4,t:"head", w:"situation", kk:"[ ,sɪtʃu`eʃən ]", pos:"n.", zh:"處境，情勢", tip:"site（位置、場所）→ 所處的位置與狀態 = 情勢。常和介系詞 in 並用：in this situation。"},
+ // 5 determine
+ {g:5,t:"head", w:"determine", kk:"[ dɪ`tɝmɪn ]", pos:"vt.", zh:"決定；確定", tip:"de（完全）+ termine（界線 term）→ 把界線劃清楚 = 下定決心、確定。"},
+ {g:5,t:"deriv",w:"determination", kk:"[ dɪ,tɝmə`neʃən ]", pos:"n.", zh:"決心", tip:"determine 的名詞，強調「決心、毅力」。"},
+ {g:5,t:"syn",  w:"resolve", kk:"[ rɪ`zɑlv ]", pos:"vt.", zh:"決定；下決心", tip:"re + solve（解決）→ 下定決心去解決。resolve to V = determine to V。"},
+ {g:5,t:"deriv",w:"determined", kk:"[ dɪ`tɝmɪnd ]", pos:"a.", zh:"有決心的", tip:"be determined to + V = 決心要⋯。"},
+ // 6 rate
+ {g:6,t:"head", w:"rate", kk:"[ ret ]", pos:"n. & vt.", zh:"比率；評比為", tip:"想 exchange rate（匯率）、rate a movie（評分）。at any rate = 無論如何。"},
+ // 7 political
+ {g:7,t:"head", w:"political", kk:"[ pə`lɪtɪkḷ ]", pos:"a.", zh:"政治的", tip:"字根 polis = 希臘城邦（police 也源自它）。城邦的事務 = 政治。"},
+ {g:7,t:"deriv",w:"politically", kk:"[ pə`lɪtɪklɪ ]", pos:"adv.", zh:"政治上地", tip:"political 的副詞。"},
+ {g:7,t:"deriv",w:"politics", kk:"[ `pɑlətɪks ]", pos:"n.", zh:"政治", tip:"城邦的運作 = 政治這門學問／活動。"},
+ {g:7,t:"deriv",w:"politician", kk:"[ ,pɑlə`tɪʃən ]", pos:"n.", zh:"政客", tip:"politic + ian（⋯的人）→ 搞政治的人。"},
+ // 8 process
+ {g:8,t:"head", w:"process", kk:"[ `prɑsɛs ]", pos:"n. & vt.", zh:"過程；處理", tip:"pro（向前）+ cess（走 cede）→ 一路向前走的步驟 = 過程。processed foods = 加工食品。"},
+ // 9 majority
+ {g:9,t:"head", w:"majority", kk:"[ mə`dʒɔrətɪ ]", pos:"n.", zh:"大部分，多數", tip:"major（較大的）+ ity → 較大的那一部分 = 多數。反義 minority 少數。"},
+ {g:9,t:"deriv",w:"major", kk:"[ `medʒɚ ]", pos:"a./ vi./ n.", zh:"主要的；主修（科目）", tip:"軍階「少校」也是 Major。major in + 科目 = 主修某科。"},
+ // 10 property
+ {g:10,t:"head",w:"property", kk:"[ `prɑpɚtɪ ]", pos:"n.", zh:"財產（不可數）；特性（可數）", tip:"proper（自己的）→ 屬於自己的東西 = 財產；事物本身的性質 = 特性。"},
+ {g:10,t:"syn", w:"possessions", kk:"[ pə`zɛʃənz ]", pos:"n.", zh:"財產（恆用複數）", tip:"possess（擁有）→ 所擁有的東西。"},
+ {g:10,t:"syn", w:"assets", kk:"[ `æsɛts ]", pos:"n.", zh:"資產（恆用複數）", tip:"值錢的資產。也可比喻「（團隊的）寶貴人才」。"},
+ {g:10,t:"syn", w:"quality", kk:"[ `kwɑlətɪ ]", pos:"n.", zh:"特性；品質", tip:"qual（什麼樣）+ ity → 東西「是什麼樣子」= 特性、品質。"},
+ // 11 opportunity
+ {g:11,t:"head",w:"opportunity", kk:"[ ,ɑpɚ`tjunətɪ ]", pos:"n.", zh:"機會，良機", tip:"op + port（港口）→ 船順利進港的好時機 = 機會。a golden opportunity = 千載難逢的良機。"},
+ {g:11,t:"syn", w:"chance", kk:"[ tʃæns ]", pos:"n.", zh:"機會；機率", tip:"最口語的「機會」，take a chance = 冒險試試。"},
+ // 12 actually
+ {g:12,t:"head",w:"actually", kk:"[ `æktʃuəlɪ ]", pos:"adv.", zh:"事實上，實際上", tip:"act（真實、行動）→ 就「實際」情況而言。= in fact。"},
+ {g:12,t:"deriv",w:"actual", kk:"[ `æktʃuəl ]", pos:"a.", zh:"真實的，確實的", tip:"actually 的形容詞。"},
+ {g:12,t:"syn", w:"really", kk:"[ `rɪəlɪ ]", pos:"adv.", zh:"事實上；實際上", tip:"real（真實）+ ly → 真的、實際上。"},
+ // 13 recognize
+ {g:13,t:"head",w:"recognize", kk:"[ `rɛkəg,naɪz ]", pos:"vt.", zh:"認出；承認，認可", tip:"re（再）+ cogn（知道，同 know）→ 「再次認得」= 認出來。"},
+ {g:13,t:"deriv",w:"recognizable", kk:"[ `rɛkəg,naɪzəbḷ ]", pos:"a.", zh:"可分辨的，認得出的", tip:"recognize + able（能夠）。"},
+ {g:13,t:"deriv",w:"unrecognizable", kk:"[ ʌn`rɛkəg,naɪzəbḷ ]", pos:"a.", zh:"認不出來的", tip:"un（不）+ recognizable。"},
+ {g:13,t:"deriv",w:"recognizably", kk:"[ `rɛkəg,naɪzəblɪ ]", pos:"adv.", zh:"可分辨地；顯著地", tip:"recognizable 的副詞。"},
+ {g:13,t:"deriv",w:"recognition", kk:"[ ,rɛkəg`nɪʃən ]", pos:"n.", zh:"認出；承認，認可", tip:"recognize 的名詞。be recognized as = 被公認為。"},
+ // 14 enjoyable
+ {g:14,t:"head",w:"enjoyable", kk:"[ ɪn`dʒɔɪəbḷ ]", pos:"a.", zh:"愉快的", tip:"enjoy（享受）+ able（能夠）→ 能讓人享受的 = 愉快的。"},
+ {g:14,t:"deriv",w:"enjoy", kk:"[ ɪn`dʒɔɪ ]", pos:"vt.", zh:"享受", tip:"en（使進入）+ joy（喜悅）→ 進入喜悅 = 享受。後接名詞或 V-ing。"},
+ {g:14,t:"deriv",w:"enjoyment", kk:"[ ɪn`dʒɔɪmənt ]", pos:"n.", zh:"享受", tip:"enjoy 的名詞。"},
+ {g:14,t:"syn", w:"pleasant", kk:"[ `plɛzənt ]", pos:"a.", zh:"愉快的", tip:"please（取悅）→ 令人愉悅的。"},
+ {g:14,t:"syn", w:"boring", kk:"[ `borɪŋ ]", pos:"a.", zh:"令人無聊的（反義）", tip:"bore（使厭煩）+ ing → 無聊的。（事物令人無聊用 -ing）"},
+ {g:14,t:"syn", w:"joyful", kk:"[ `dʒɔɪfəl ]", pos:"a.", zh:"喜悅的", tip:"joy（喜悅）+ ful（充滿）→ 充滿喜悅。"},
+ {g:14,t:"deriv",w:"joy", kk:"[ dʒɔɪ ]", pos:"n.", zh:"喜悅", tip:"核心字：喜悅、歡樂。"},
+ {g:14,t:"deriv",w:"joyfully", kk:"[ `dʒɔɪfəlɪ ]", pos:"adv.", zh:"喜悅地", tip:"joyful 的副詞。"},
+ {g:14,t:"syn", w:"joyous", kk:"[ `dʒɔɪəs ]", pos:"a.", zh:"快樂的", tip:"joy + ous → 快樂的（較文言）。"},
+ // 15 unique
+ {g:15,t:"head",w:"unique", kk:"[ ju`nik ]", pos:"a.", zh:"與眾不同的；獨有的", tip:"uni（一）→ 「獨一」無二的。be unique to + 地方 = 為某地所獨有。"},
+ {g:15,t:"syn", w:"indigenous", kk:"[ ɪn`dɪdʒənəs ]", pos:"a.", zh:"土生的，土長的", tip:"indi（內部）+ gen（生 gene）→ 從當地生出來的 = 原生、土生的。"},
+ {g:15,t:"syn", w:"terrific", kk:"[ tə`rɪfɪk ]", pos:"a.", zh:"很棒的", tip:"注意！terrific 是「很棒」，跟 terror（恐怖）同源卻意思相反，別記錯。"},
+ {g:15,t:"syn", w:"excellent", kk:"[ `ɛksələnt ]", pos:"a.", zh:"極優秀的", tip:"excel（勝過別人）→ 出類拔萃 = 優秀的。"},
+ {g:15,t:"syn", w:"fantastic", kk:"[ fæn`tæstɪk ]", pos:"a.", zh:"很棒的", tip:"fantasy（幻想）→ 好到像幻想 = 很棒的。"},
+ // 16 wed
+ {g:16,t:"head",w:"wed", kk:"[ wɛd ]", pos:"vt. & vi.", zh:"結婚", tip:"wedding（婚禮）就是 wed + ding。三態：wed, wedded, wedded（或 wed）。"},
+ {g:16,t:"deriv",w:"wedded", kk:"[ `wɛdɪd ]", pos:"v.", zh:"結婚（過去式／過去分詞）", tip:"wed 的過去式與過去分詞。"},
+ {g:16,t:"syn", w:"marry", kk:"[ `mærɪ ]", pos:"vt. & vi.", zh:"結婚", tip:"用 Merry（快樂）諧音記：快樂地 marry。"},
+ {g:16,t:"deriv",w:"the newlyweds", kk:"[ `njulɪ,wɛdz ]", pos:"n.", zh:"新婚夫婦", tip:"newly（新近）+ wed + s → 剛結婚的一對。"},
+ // 17 tough
+ {g:17,t:"head",w:"tough", kk:"[ tʌf ]", pos:"a.", zh:"堅韌的；嚴厲的；困難的", tip:"發音「他夫」。肉太韌（tough）咬不動 → 引申「困難、嚴厲」。be tough on sb = 對某人嚴厲。"},
+ {g:17,t:"syn", w:"sturdy", kk:"[ `stɝdɪ ]", pos:"a.", zh:"堅韌的，結實的", tip:"結構穩固、堅固耐用。"},
+ {g:17,t:"syn", w:"difficult", kk:"[ `dɪfə,kəlt ]", pos:"a.", zh:"困難的", tip:"最常用的「困難」。"},
+ {g:17,t:"syn", w:"harsh", kk:"[ hɑrʃ ]", pos:"a.", zh:"嚴厲的，嚴苛的", tip:"發音「哈許」，形容話語、環境嚴苛刺耳。"},
+ // 18 hire
+ {g:18,t:"head",w:"hire", kk:"[ haɪr ]", pos:"vt. & n.", zh:"僱用；租用", tip:"出錢請人（僱用）或短期租東西。for hire = 可供租用。"},
+ {g:18,t:"syn", w:"employ", kk:"[ ɪm`plɔɪ ]", pos:"vt.", zh:"僱用", tip:"employee = 員工，employer = 僱主，一起記。"},
+ {g:18,t:"syn", w:"rent", kk:"[ rɛnt ]", pos:"vt. / n.", zh:"租用；租金", tip:"租房子每月要付 rent（租金）。"},
+ // 19 homesick
+ {g:19,t:"head",w:"homesick", kk:"[ `hom,sɪk ]", pos:"a.", zh:"思鄉的", tip:"home（家）+ sick（生病）→ 想家想到心裡發悶 = 思鄉。"},
+ {g:19,t:"syn", w:"nostalgic", kk:"[ nɑs`tældʒɪk ]", pos:"a.", zh:"鄉愁的，懷舊的", tip:"nost（返回）+ algic（痛）→ 想回從前的那種淡淡的痛 = 懷舊。"},
+ // 20 invitation
+ {g:20,t:"head",w:"invitation", kk:"[ ,ɪnvə`teʃən ]", pos:"n.", zh:"邀請；請帖，邀請卡", tip:"invite 的名詞。at the invitation of sb = 應某人之邀。"},
+ {g:20,t:"deriv",w:"invite", kk:"[ ɪn`vaɪt ]", pos:"vt.", zh:"邀請；引誘，招致", tip:"in（進入）+ vite（邀 vit）→ 請你進來。"},
+ {g:20,t:"deriv",w:"inviting", kk:"[ ɪn`vaɪtɪŋ ]", pos:"a.", zh:"誘人的", tip:"invite + ing → 吸引人靠近的 = 誘人的（如食物看起來 inviting）。"},
+ // 21 jealous
+ {g:21,t:"head",w:"jealous", kk:"[ `dʒɛləs ]", pos:"a.", zh:"嫉妒的，吃醋的", tip:"be jealous of… = 嫉妒⋯。"},
+ {g:21,t:"deriv",w:"jealousy", kk:"[ `dʒɛləsɪ ]", pos:"n.", zh:"嫉妒", tip:"jealous 的名詞。"},
+ {g:21,t:"syn", w:"envy", kk:"[ `ɛnvɪ ]", pos:"n. & vt.", zh:"嫉妒；羨慕", tip:"be the envy of sb = 令某人羨慕。envy sb sth = 羨慕某人某物。"},
+ {g:21,t:"deriv",w:"envious", kk:"[ `ɛnvɪəs ]", pos:"a.", zh:"羨慕的", tip:"be envious of… = 羨慕⋯。"},
+ {g:21,t:"syn", w:"glamorous", kk:"[ `glæmərəs ]", pos:"a.", zh:"迷人的", tip:"glamour（魅力）+ ous → 光鮮亮麗、迷人的。"},
+ // 22 fright
+ {g:22,t:"head",w:"fright", kk:"[ fraɪt ]", pos:"n.", zh:"驚嚇", tip:"和 fight（打架）只差一個 r，別看錯！stage fright = 怯場。"},
+ {g:22,t:"syn", w:"fear", kk:"[ fɪr ]", pos:"n.", zh:"恐懼", tip:"最常用的「害怕、恐懼」。"},
+ {g:22,t:"syn", w:"horror", kk:"[ `hɔrɚ ]", pos:"n.", zh:"恐怖", tip:"horror movie = 恐怖片。"},
+ {g:22,t:"syn", w:"terror", kk:"[ `tɛrɚ ]", pos:"n.", zh:"恐怖，驚駭", tip:"terrorist = 恐怖分子，一起記。"},
+ {g:22,t:"deriv",w:"frighten", kk:"[ `fraɪtṇ ]", pos:"vt.", zh:"使驚嚇", tip:"fright + en（使⋯）→ 把人嚇到。"},
+ {g:22,t:"deriv",w:"frightened", kk:"[ `fraɪtṇd ]", pos:"a.", zh:"受到驚嚇的", tip:"人「感到」害怕 → 用 -ed（I was frightened）。"},
+ {g:22,t:"deriv",w:"frightening", kk:"[ `fraɪtṇɪŋ ]", pos:"a.", zh:"令人害怕的", tip:"事物「令人」害怕 → 用 -ing。這組 -ed/-ing 是考試重點！"},
+ {g:22,t:"syn", w:"scare", kk:"[ skɛr ]", pos:"vt.", zh:"使害怕", tip:"scared = 害怕的（人）。scary = 嚇人的（物）。"},
+ {g:22,t:"syn", w:"terrify", kk:"[ `tɛrə,faɪ ]", pos:"vt.", zh:"使害怕", tip:"terror + ify（使⋯）→ 使人極度恐懼。"},
+ // 23 locate
+ {g:23,t:"head",w:"locate", kk:"[ `loket / lo`ket ]", pos:"vt.", zh:"位於；找到位置；設置", tip:"local（當地）→ 定位在某地。be located in/on/at = 位於⋯（常用被動）。"},
+ {g:23,t:"deriv",w:"location", kk:"[ lo`keʃən ]", pos:"n.", zh:"地點；位置", tip:"locate 的名詞。手機定位 = location。"},
+ // 24 costly
+ {g:24,t:"head",w:"costly", kk:"[ `kɔstlɪ ]", pos:"a.", zh:"昂貴的；代價高的", tip:"cost（花費）+ ly → 很花錢的 = 昂貴的。也指「代價慘重的」錯誤。"},
+ {g:24,t:"deriv",w:"cost", kk:"[ kɔst ]", pos:"vt. / n.", zh:"花費；價錢", tip:"核心字：花多少錢。三態不變 cost, cost, cost。"},
+ {g:24,t:"syn", w:"expensive", kk:"[ ɪk`spɛnsɪv ]", pos:"a.", zh:"昂貴的", tip:"expense（花費）+ ive → 昂貴的。反義 cheap 便宜。"},
+ // 25 mostly
+ {g:25,t:"head",w:"mostly", kk:"[ `mostlɪ ]", pos:"adv.", zh:"主要地，大部分", tip:"most（最多）+ ly → 大部分、主要地。"},
+ {g:25,t:"syn", w:"largely", kk:"[ `lardʒlɪ ]", pos:"adv.", zh:"大大地；大部分", tip:"large（大）+ ly。"},
+ {g:25,t:"syn", w:"mainly", kk:"[ `menlɪ ]", pos:"adv.", zh:"主要地", tip:"main（主要）+ ly。"},
+ {g:25,t:"syn", w:"primarily", kk:"[ praɪ`mɛrəlɪ ]", pos:"adv.", zh:"主要地", tip:"prime（首要）→ 首要地、主要地。"},
+ // 26 lately
+ {g:26,t:"head",w:"lately", kk:"[ `letlɪ ]", pos:"adv.", zh:"最近", tip:"注意！不是「遲到地」。late 近來 → lately = 最近（多用於完成式）。"},
+ {g:26,t:"syn", w:"recently", kk:"[ `risṇtlɪ ]", pos:"adv.", zh:"最近", tip:"recent（近來的）+ ly → 最近。"},
+ // 27 besides
+ {g:27,t:"head", w:"besides", kk:"[ bɪ`saɪdz ]", pos:"prep. & adv.", zh:"除……之外；此外", tip:"be + sides（其他方面）→ 除此之外。和 beside 只差一個 s：多一個 s = 多了「別的」。= additionally。"},
+ {g:27,t:"syn",  w:"beside", kk:"[ bɪ`saɪd ]", pos:"prep.", zh:"在……旁邊", tip:"be + side（邊）→ 在旁邊（講位置）。沒有 s 就是「單純站旁邊」，別和 besides 搞混！"},
+ // 28 career
+ {g:28,t:"head", w:"career", kk:"[ kə`rɪr ]", pos:"n. & a.", zh:"職業（尤指終身職業）；職業的", tip:"一輩子投入的志業 = 職業。a career woman = 職業婦女，a career soldier = 職業軍人。"},
+ // ★ 職業相關字
+ {g:29,t:"head", w:"painter", kk:"[ `pentɚ ]", pos:"n.", zh:"畫家；油漆匠", tip:"paint（畫／油漆）+ er（人）→ 畫家、油漆工。"},
+ {g:29,t:"deriv",w:"paint", kk:"[ pent ]", pos:"n. / vt.", zh:"顏料；油漆；繪畫", tip:"核心字：畫畫、油漆、顏料。"},
+ {g:29,t:"deriv",w:"painting", kk:"[ `pentɪŋ ]", pos:"n.", zh:"畫作（尤指水彩、油畫）", tip:"paint + ing → 畫出來的作品。"},
+ {g:29,t:"head", w:"banker", kk:"[ `bæŋkɚ ]", pos:"n.", zh:"銀行家", tip:"bank（銀行）+ er（人）→ 銀行家。"},
+ {g:29,t:"deriv",w:"bank", kk:"[ bæŋk ]", pos:"n.", zh:"銀行；河岸，河邊", tip:"一字兩義：銀行，也可指「河岸」（riverbank 河堤）。"},
+ {g:29,t:"deriv",w:"banking", kk:"[ `bæŋkɪŋ ]", pos:"n.", zh:"銀行業務", tip:"bank + ing → 金融、銀行相關業務。"},
+ {g:29,t:"head", w:"captain", kk:"[ `kæptɪn ]", pos:"n.", zh:"船長；機長；連長；隊長", tip:"帶頭的人：船長、機長、隊長。team captain = 隊長。"},
+ {g:29,t:"head", w:"photographer", kk:"[ fə`tɑgrəfɚ ]", pos:"n.", zh:"攝影師；攝影記者", tip:"photo（照片）+ graph（記錄）+ er（人）→ 拍照的人。注意重音在第二音節 to。"},
+ {g:29,t:"deriv",w:"cameraman", kk:"[ `kæmərə,mæn ]", pos:"n.", zh:"（電影／電視）攝影師", tip:"camera（攝影機）+ man（人）。"},
+ {g:29,t:"head", w:"producer", kk:"[ prə`djusɚ ]", pos:"n.", zh:"生產者；製作人", tip:"produce（生產）+ er → 生產者；也指電影的「製作人」。"},
+ {g:29,t:"syn",  w:"manufacturer", kk:"[ ,mænjə`fæktʃərɚ ]", pos:"n.", zh:"廠商，製造業者", tip:"manu（手 manual）+ fact（做）→ 大量製造的廠商。"},
+ {g:29,t:"syn",  w:"maker", kk:"[ `mekɚ ]", pos:"n.", zh:"製造者", tip:"make（做）+ er → 製造者、生產者。"},
+ {g:29,t:"head", w:"professor", kk:"[ prə`fɛsɚ ]", pos:"n.", zh:"（大學）教授", tip:"profess（公開講授）+ or（人）→ 大學教授。縮寫 Prof.。"},
+ {g:29,t:"syn",  w:"lecturer", kk:"[ `lɛktʃərɚ ]", pos:"n.", zh:"講師", tip:"lecture（講課）+ er → 講師（比教授資淺）。"},
+ {g:29,t:"deriv",w:"associate professor", kk:"[ ə`soʃɪɪt ]", pos:"n.", zh:"（大學）副教授", tip:"associate（副的、相關的）+ professor → 副教授，介於講師和正教授之間。"},
+ {g:30,t:"head", w:"permit", kk:"[ pɚ`mɪt ] / [ `pɝmɪt ]", pos:"vt.&vi. / n.", zh:"准許，允許；許可證", tip:"動詞重音在後、名詞重音在前。permit sb to V。"},
+ {g:30,t:"deriv", w:"permissive", kk:"[ pɚ`mɪsɪv ]", pos:"a.", zh:"（過於）寬容的；許可的", tip:"permit 的形容詞。"},
+ {g:30,t:"deriv", w:"permissible", kk:"[ pɚ`mɪsəbḷ ]", pos:"a.", zh:"可允許的", tip:"permit + ible（可以）。"},
+ {g:30,t:"syn", w:"allow", kk:"[ ə`lau ]", pos:"vt.", zh:"准許", tip:"最常用的允許。allow sb to V。"},
+ {g:30,t:"syn", w:"ban", kk:"[ bæn ]", pos:"vt./n.", zh:"禁止；禁令", tip:"反義：政府 ban 某事。"},
+ {g:30,t:"syn", w:"prohibit", kk:"[ prə`hɪbɪt ]", pos:"vt.", zh:"禁止", tip:"較正式（法律用）的禁止。"},
+ {g:30,t:"deriv", w:"permission", kk:"[ pɚ`mɪʃən ]", pos:"n.", zh:"許可，准許", tip:"without sb's permission = 未經允許。"},
+ {g:31,t:"head", w:"volume", kk:"[ `vɑljəm ]", pos:"n.", zh:"量，容量；冊；音量", tip:"一字多義：流量、書的冊、音量。turn the volume up/down。"},
+ {g:32,t:"head", w:"represent", kk:"[ ,rɛprɪ`zɛnt ]", pos:"vt.", zh:"代表；象徵", tip:"re + present（呈現）→ 代表。= stand for。"},
+ {g:32,t:"deriv", w:"representation", kk:"[ ,rɛprɪzɛn`teʃən ]", pos:"n.", zh:"代表", tip:"represent 的名詞。"},
+ {g:32,t:"syn", w:"symbolize", kk:"[ `sɪmbḷ,aɪz ]", pos:"vt.", zh:"象徵", tip:"symbol（符號）+ ize。"},
+ {g:32,t:"deriv", w:"representative", kk:"[ ,rɛprɪ`zɛntətɪv ]", pos:"a./n.", zh:"代表性的；代表者", tip:"represent + ative → 代表（人）。"},
+ {g:33,t:"head", w:"attitude", kk:"[ `ætətjud ]", pos:"n.", zh:"態度", tip:"後接 to / toward(s)：對某事的態度。"},
+ {g:34,t:"head", w:"reduce", kk:"[ rɪ`djus ]", pos:"vt.", zh:"使減少；使淪為", tip:"re + duce（帶領）→ 往下帶 = 減少。reduce sb to V-ing。"},
+ {g:34,t:"deriv", w:"reduction", kk:"[ rɪ`dʌkʃən ]", pos:"n.", zh:"減少；折扣", tip:"reduce 的名詞。"},
+ {g:34,t:"syn", w:"decrease", kk:"[ dɪ`kris ]", pos:"vt.&vi.", zh:"減少", tip:"de（下）+ crease → 減少。"},
+ {g:34,t:"syn", w:"increase", kk:"[ ɪn`kris ]", pos:"vt.&vi.", zh:"增加", tip:"反義：in（上）+ crease → 增加。"},
+ {g:35,t:"head", w:"fake", kk:"[ fek ]", pos:"a./n./vt.", zh:"假的；贗品；偽造，假裝", tip:"假鈔、偽造簽名、假裝生病都用它。"},
+ {g:35,t:"syn", w:"genuine", kk:"[ `dʒɛnjuɪn ]", pos:"a.", zh:"真正的", tip:"反義：真的、真誠的。"},
+ {g:36,t:"head", w:"religious", kk:"[ rɪ`lɪdʒəs ]", pos:"a.", zh:"虔誠的；宗教的", tip:"religion + ous。"},
+ {g:36,t:"deriv", w:"religion", kk:"[ rɪ`lɪdʒən ]", pos:"n.", zh:"宗教", tip:"核心字。"},
+ {g:37,t:"head", w:"strength", kk:"[ strɛŋθ ]", pos:"n.", zh:"力量；優點", tip:"strong 的名詞。複數 strengths = 強項。"},
+ {g:37,t:"deriv", w:"strong", kk:"[ strɔŋ ]", pos:"a.", zh:"強壯的", tip:"核心字。"},
+ {g:37,t:"deriv", w:"strengthen", kk:"[ `strɛŋθən ]", pos:"vt.&vi.", zh:"加強", tip:"strength + en（使）→ 使變強。"},
+ {g:37,t:"syn", w:"weakness", kk:"[ `wiknɪs ]", pos:"n.", zh:"虛弱；弱點", tip:"反義：弱點、缺點。"},
+ {g:37,t:"syn", w:"weak", kk:"[ wik ]", pos:"a.", zh:"虛弱的", tip:"反義：弱的。"},
+ {g:37,t:"syn", w:"weaken", kk:"[ `wikən ]", pos:"vt.", zh:"使虛弱", tip:"weak + en → 使變弱。"},
+ {g:38,t:"head", w:"vary", kk:"[ `vɛrɪ ]", pos:"vi./vt.", zh:"變化；改變", tip:"vary in… = 在…方面不同。"},
+ {g:38,t:"syn", w:"differ", kk:"[ `dɪfɚ ]", pos:"vi.", zh:"不同，相異", tip:"different 的動詞。"},
+ {g:38,t:"syn", w:"change", kk:"[ tʃendʒ ]", pos:"vt.", zh:"改變", tip:"最常用的改變。"},
+ {g:38,t:"deriv", w:"various", kk:"[ `vɛrɪəs ]", pos:"a.", zh:"各式各樣的", tip:"vary + ous。"},
+ {g:38,t:"deriv", w:"variation", kk:"[ ,vɛrɪ`eʃən ]", pos:"n.", zh:"變化", tip:"vary 的名詞。"},
+ {g:38,t:"deriv", w:"variable", kk:"[ `vɛrɪəbḷ ]", pos:"a./n.", zh:"易變的；變數", tip:"vary + able → 會變的、變數。"},
+ {g:38,t:"deriv", w:"invariably", kk:"[ ɪn`vɛrɪəblɪ ]", pos:"adv.", zh:"不變地，總是", tip:"in（不）+ variably。"},
+ {g:38,t:"deriv", w:"variety", kk:"[ və`raɪətɪ ]", pos:"n.", zh:"變化；種類", tip:"a variety of… = 各式各樣的。"},
+ {g:39,t:"head", w:"product", kk:"[ `prɑdʌkt ]", pos:"n.", zh:"產品；成果，結果", tip:"produce 的名詞。"},
+ {g:39,t:"deriv", w:"produce", kk:"[ `prɑdjus ] / [ prə`djus ]", pos:"n. / vt.", zh:"農產品；生產，出版", tip:"名詞重音在前、動詞重音在後。"},
+ {g:39,t:"deriv", w:"productivity", kk:"[ ,prɑdʌk`tɪvətɪ ]", pos:"n.", zh:"生產力", tip:"product 家族的名詞。"},
+ {g:39,t:"deriv", w:"by-product", kk:"[ `baɪ,prɑdəkt ]", pos:"n.", zh:"副產品", tip:"by（附帶）+ product。"},
+ {g:40,t:"head", w:"imagination", kk:"[ ɪ,mædʒə`neʃən ]", pos:"n.", zh:"想像力", tip:"imagine 的名詞。"},
+ {g:40,t:"deriv", w:"image", kk:"[ `ɪmɪdʒ ]", pos:"n.", zh:"形象；影像，圖像", tip:"核心字。"},
+ {g:40,t:"deriv", w:"imagine", kk:"[ ɪ`mædʒɪn ]", pos:"vt.", zh:"想像", tip:"image + ine → 在腦中形成畫面。"},
+ {g:40,t:"deriv", w:"imaginative", kk:"[ ɪ`mædʒə,netɪv ]", pos:"a.", zh:"有想像力的", tip:"形容「人」有想像力。"},
+ {g:40,t:"deriv", w:"imaginary", kk:"[ ɪ`mædʒə,nɛrɪ ]", pos:"a.", zh:"想像出來的，虛構的", tip:"形容「東西」是虛構的。"},
+ {g:40,t:"deriv", w:"imaginable", kk:"[ ɪ`mædʒɪnəbḷ ]", pos:"a.", zh:"可想得到的", tip:"imagine + able。"},
+ {g:41,t:"head", w:"prevent", kk:"[ prɪ`vɛnt ]", pos:"vt.", zh:"阻止；預防，避免", tip:"pre（先）+ vent（來）→ 先擋住。prevent sb from V-ing。"},
+ {g:41,t:"deriv", w:"prevention", kk:"[ prɪ`vɛnʃən ]", pos:"n.", zh:"阻止；預防", tip:"prevent 的名詞。"},
+ {g:41,t:"deriv", w:"preventive", kk:"[ prɪ`vɛntɪv ]", pos:"a.", zh:"預防的", tip:"prevent 的形容詞。"},
+ {g:41,t:"syn", w:"avoid", kk:"[ ə`vɔɪd ]", pos:"vt.", zh:"避免", tip:"avoid + V-ing。"},
+ {g:41,t:"syn", w:"stop", kk:"[ stɑp ]", pos:"vt.", zh:"阻止", tip:"stop sb from V-ing。"},
+ {g:42,t:"head", w:"response", kk:"[ rɪ`spɑns ]", pos:"n.", zh:"回應；回答；反應", tip:"respond 的名詞。in response to = 對…做出回應。"},
+ {g:42,t:"deriv", w:"respond", kk:"[ rɪ`spɑnd ]", pos:"vi.", zh:"回答；回應", tip:"re（回）+ spond → 回應。respond to。"},
+ {g:42,t:"deriv", w:"responsive", kk:"[ rɪ`spɑnsɪv ]", pos:"a.", zh:"有反應的；敏感的", tip:"response 的形容詞。"},
+ {g:42,t:"syn", w:"feedback", kk:"[ `fid,bæk ]", pos:"n.", zh:"反應；回饋", tip:"feed + back → 回饋意見。"},
+ {g:42,t:"syn", w:"reply", kk:"[ rɪ`plaɪ ]", pos:"n.&vt.", zh:"回覆", tip:"最常用的回覆。"},
+ {g:42,t:"deriv", w:"responsibility", kk:"[ rɪ,spɑnsə`bɪlətɪ ]", pos:"n.", zh:"責任", tip:"take responsibility for = 對…負責。"},
+ {g:42,t:"deriv", w:"responsible", kk:"[ rɪ`spɑnsəbḷ ]", pos:"a.", zh:"負責的", tip:"be responsible for = 對…負責。"},
+ {g:42,t:"deriv", w:"irresponsible", kk:"[ ,ɪrɪ`spɑnsəbḷ ]", pos:"a.", zh:"沒責任感的", tip:"ir（不）+ responsible。"},
+ {g:43,t:"head", w:"perform", kk:"[ pɚ`fɔrm ]", pos:"vt./vi.", zh:"執行，履行；表演，表現", tip:"per（徹底）+ form → 完成、演出。"},
+ {g:43,t:"deriv", w:"performer", kk:"[ pɚ`fɔrmɚ ]", pos:"n.", zh:"表演者", tip:"perform + er。"},
+ {g:43,t:"deriv", w:"performance", kk:"[ pɚ`fɔrməns ]", pos:"n.", zh:"表演；表現", tip:"perform 的名詞。"},
+ {g:44,t:"head", w:"technique", kk:"[ tɛk`nik ]", pos:"n.", zh:"技巧，手法", tip:"重音在後 tɛk`nik。"},
+ {g:44,t:"syn", w:"method", kk:"[ `mɛθəd ]", pos:"n.", zh:"方法", tip:"做事的方法。"},
+ {g:44,t:"deriv", w:"technical", kk:"[ `tɛknɪkḷ ]", pos:"a.", zh:"技術的；專門的", tip:"a technical term = 專業術語。"},
+ {g:45,t:"head", w:"normal", kk:"[ `nɔrmḷ ]", pos:"a.", zh:"正常的", tip:"norm（常態）→ 正常。"},
+ {g:45,t:"syn", w:"abnormal", kk:"[ æb`nɔrmḷ ]", pos:"a.", zh:"反常的；不規則的", tip:"反義：ab（離開）+ normal。"},
+ {g:46,t:"head", w:"committee", kk:"[ kə`mɪtɪ ]", pos:"n.", zh:"委員會", tip:"雙 m、雙 t、雙 e，拼字小心！常接 on。"},
+ {g:47,t:"head", w:"achieve", kk:"[ ə`tʃiv ]", pos:"vt.", zh:"達成；達到", tip:"achieve one's goals = 達成目標。"},
+ {g:47,t:"syn", w:"accomplish", kk:"[ ə`kʌmplɪʃ ]", pos:"vt.", zh:"達成，完成", tip:"較正式的完成。"},
+ {g:47,t:"syn", w:"attain", kk:"[ ə`ten ]", pos:"vt.&vi.", zh:"獲得；到達", tip:"努力達到。"},
+ {g:47,t:"syn", w:"obtain", kk:"[ əb`ten ]", pos:"vt.", zh:"獲得", tip:"ob + tain（握）→ 取得。"},
+ {g:47,t:"deriv", w:"achievement", kk:"[ ə`tʃivmənt ]", pos:"n.", zh:"成就", tip:"achieve 的名詞。"},
+ {g:47,t:"syn", w:"accomplishment", kk:"[ ə`kʌmplɪʃmənt ]", pos:"n.", zh:"成就", tip:"accomplish 的名詞。"},
+ {g:48,t:"head", w:"immediate", kk:"[ ɪ`midɪɪt ]", pos:"a.", zh:"立刻的；最接近的，直接的", tip:"im（不）+ mediate（中間）→ 沒有間隔 = 立刻。"},
+ {g:48,t:"deriv", w:"immediately", kk:"[ ɪ`midɪɪtlɪ ]", pos:"adv.", zh:"立刻，馬上", tip:"= at once = right away。"},
+ {g:48,t:"syn", w:"instantly", kk:"[ `ɪnstəntlɪ ]", pos:"adv.", zh:"立刻", tip:"instant（瞬間）+ ly。"},
+ {g:49,t:"head", w:"magical", kk:"[ `mædʒɪkḷ ]", pos:"a.", zh:"魔術的，神奇的", tip:"magic + al。"},
+ {g:49,t:"deriv", w:"magically", kk:"[ `mædʒɪklɪ ]", pos:"adv.", zh:"魔術般地，神奇地", tip:"副詞。"},
+ {g:49,t:"deriv", w:"magic", kk:"[ `mædʒɪk ]", pos:"n./a.", zh:"魔術；魔術的", tip:"核心字。"},
+ {g:49,t:"deriv", w:"magician", kk:"[ mə`dʒɪʃən ]", pos:"n.", zh:"魔術師", tip:"magic + ian（人），重音移到 dʒɪ。"},
+ {g:49,t:"syn", w:"wizard", kk:"[ `wɪzɚd ]", pos:"n.", zh:"男巫師", tip:"哈利波特就是 wizard。"},
+ {g:49,t:"syn", w:"witch", kk:"[ wɪtʃ ]", pos:"n.", zh:"女巫，巫婆", tip:"騎掃把的女巫。"},
+ {g:50,t:"head", w:"expectation", kk:"[ ,ɛkspɛk`teʃən ]", pos:"n.", zh:"期望，預期", tip:"meet sb's expectations = 符合期望。"},
+ {g:50,t:"deriv", w:"expect", kk:"[ ɪk`spɛkt ]", pos:"vt.", zh:"期待；預料；要求", tip:"核心字。"},
+ {g:51,t:"head", w:"ongoing", kk:"[ `ɑn,goɪŋ ]", pos:"a.", zh:"前進的；不斷發展中的", tip:"on（持續）+ going → 進行中的。"},
+ {g:51,t:"syn", w:"underlying", kk:"[ ,ʌndɚ`laɪɪŋ ]", pos:"a.", zh:"在下面的；隱含的；根本的", tip:"under + lying → 藏在底下的 = 根本的。"},
+ {g:52,t:"head", w:"semester", kk:"[ sə`mɛstɚ ]", pos:"n.", zh:"學期", tip:"the spring / fall semester = 春／秋季班。"},
+ {g:52,t:"syn", w:"term", kk:"[ tɝm ]", pos:"n.", zh:"學期", tip:"英式常用 term。"},
+ {g:53,t:"head", w:"pepper", kk:"[ `pɛpɚ ]", pos:"n.", zh:"胡椒粉；甜椒", tip:"salt and pepper。a green pepper = 青椒。"},
+ {g:54,t:"head", w:"colorful", kk:"[ `kʌlɚfəl ]", pos:"a.", zh:"富有色彩的；生動的", tip:"color + ful。"},
+ {g:54,t:"syn", w:"vivid", kk:"[ `vɪvɪd ]", pos:"a.", zh:"生動活潑的", tip:"色彩、描述鮮明。"},
+ {g:54,t:"syn", w:"animated", kk:"[ `ænə,metɪd ]", pos:"a.", zh:"生動的", tip:"animation（動畫）同源，有活力。"},
+ {g:54,t:"syn", w:"graphic", kk:"[ `græfɪk ]", pos:"a.", zh:"生動的；圖像的", tip:"描述鮮明具體。"},
+ {g:55,t:"head", w:"fearful", kk:"[ `fɪrfəl ]", pos:"a.", zh:"害怕的", tip:"fear + ful → 充滿恐懼。be fearful of = 懼怕。"},
+ {g:55,t:"head", w:"hateful", kk:"[ `hetfəl ]", pos:"a.", zh:"憎恨的，充滿憎恨的", tip:"hate + ful → 充滿恨意。"},
+ {g:55,t:"deriv", w:"hate", kk:"[ het ]", pos:"vt.&n.", zh:"恨", tip:"核心字。"},
+ {g:55,t:"deriv", w:"hatred", kk:"[ `hetrɪd ]", pos:"n.", zh:"恨", tip:"hate 的名詞。"},
+ {g:55,t:"head", w:"hopeful", kk:"[ `hopfəl ]", pos:"a.", zh:"充滿希望的，樂觀的", tip:"hope + ful → 有希望的。"},
+ {g:55,t:"deriv", w:"hopefully", kk:"[ `hopfəlɪ ]", pos:"adv.", zh:"但願；滿懷希望地", tip:"置句首常表「但願」。"},
+ {g:55,t:"syn", w:"optimistic", kk:"[ ,ɑptə`mɪstɪk ]", pos:"a.", zh:"樂觀的", tip:"optimism 的形容詞。"},
+ {g:55,t:"syn", w:"hopeless", kk:"[ `hoplɪs ]", pos:"a.", zh:"不抱希望的，絕望的", tip:"反義：hope + less。"},
+ {g:56,t:"head", w:"react", kk:"[ rɪ`ækt ]", pos:"vi.", zh:"反應", tip:"re（回）+ act（動）→ 反應。react to sth。"},
+ {g:56,t:"deriv", w:"reaction", kk:"[ rɪ`ækʃən ]", pos:"n.", zh:"反應", tip:"react 的名詞。"},
+ {g:57,t:"head", w:"fund", kk:"[ fʌnd ]", pos:"n./vt.", zh:"基金；資金；提供資金", tip:"raise funds for = 為…籌募資金。"},
+ {g:57,t:"deriv", w:"fundraiser", kk:"[ `fʌnd,rezɚ ]", pos:"n.", zh:"募款人／機構；募款活動", tip:"fund + raiser。"},
+ {g:58,t:"head", w:"audience", kk:"[ `ɔdɪəns ]", pos:"n.", zh:"觀眾（集合名詞）", tip:"audi（聽）→ 觀眾。用 large/small 修飾，不用 many。"},
+ {g:58,t:"syn", w:"spectator", kk:"[ `spɛktetɚ ]", pos:"n.", zh:"觀眾（可數）", tip:"spect（看）→ 看比賽的觀眾，可數。"},
+ {g:59,t:"head", w:"moral", kk:"[ `mɔrəl ]", pos:"a./n.", zh:"道德的；寓意", tip:"故事的 moral = 寓意、教訓。"},
+ {g:59,t:"deriv", w:"morality", kk:"[ mɔ`rælətɪ ]", pos:"n.", zh:"道德；正義", tip:"moral 的名詞。"},
+ {g:59,t:"syn", w:"ethical", kk:"[ `ɛθɪkḷ ]", pos:"a.", zh:"道德的，合乎倫理的", tip:"ethics（倫理）的形容詞。"},
+ {g:59,t:"syn", w:"immoral", kk:"[ ɪ`mɔrəl ]", pos:"a.", zh:"不道德的", tip:"反義：im（不）+ moral。"},
+ {g:59,t:"syn", w:"wicked", kk:"[ `wɪkɪd ]", pos:"a.", zh:"邪惡的", tip:"比 bad 更強烈的壞。"},
+ {g:60,t:"head", w:"announce", kk:"[ ə`nauns ]", pos:"vt.", zh:"公布；宣布", tip:"make an announcement that… = announce that…。"},
+ {g:60,t:"syn", w:"declare", kk:"[ dɪ`klɛr ]", pos:"vt.", zh:"宣告", tip:"正式宣告（宣戰、申報）。"},
+ {g:60,t:"syn", w:"proclaim", kk:"[ pro`klem ]", pos:"vt.", zh:"聲明；表明", tip:"pro（向前）+ claim（喊）→ 公開宣告。"},
+ {g:60,t:"deriv", w:"announcement", kk:"[ ə`naunsmənt ]", pos:"n.", zh:"公告；宣布", tip:"announce 的名詞。"},
+ {g:61,t:"head", w:"theory", kk:"[ `θiərɪ ]", pos:"n.", zh:"學說；理論", tip:"in theory = 理論上（反義 in practice）。"},
+ {g:61,t:"deriv", w:"theoretical", kk:"[ ,θiə`rɛtɪkḷ ]", pos:"a.", zh:"理論的", tip:"theory 的形容詞。"},
+ {g:62,t:"head", w:"skate", kk:"[ sket ]", pos:"n./vi.", zh:"溜冰鞋；溜冰", tip:"go skating = 去溜冰。"},
+ {g:62,t:"syn", w:"ski", kk:"[ ski ]", pos:"n./vi.", zh:"滑雪板；滑雪", tip:"go skiing = 去滑雪（兩個 i）。"},
+ {g:63,t:"head", w:"structure", kk:"[ `strʌktʃɚ ]", pos:"n.", zh:"結構；建築物", tip:"struct（建造）→ 結構、建物。"},
+ {g:63,t:"deriv", w:"structural", kk:"[ `strʌktʃərəl ]", pos:"a.", zh:"結構的", tip:"structure 的形容詞。"},
+ {g:63,t:"syn", w:"framework", kk:"[ `frem,wɝk ]", pos:"n.", zh:"架構", tip:"frame + work。"},
+ {g:64,t:"head", w:"staff", kk:"[ stæf ]", pos:"n./vt.", zh:"（全體）職員；配備人員", tip:"集合名詞，a staff of 500 = 500 名員工。"},
+ {g:64,t:"syn", w:"crew", kk:"[ kru ]", pos:"n.", zh:"（船／機上）全體工作人員", tip:"集合名詞，a crew of 50。"},
+ {g:65,t:"head", w:"suffer", kk:"[ `sʌfɚ ]", pos:"vt./vi.", zh:"遭受；受苦", tip:"suffer from + 疾病 = 罹患、飽受之苦。"},
+ {g:66,t:"head", w:"spite", kk:"[ spaɪt ]", pos:"n.", zh:"怨恨；儘管（用於片語）", tip:"in spite of… = 儘管（= despite）。out of spite = 因怨恨。"},
+ {g:66,t:"syn", w:"despite", kk:"[ dɪ`spaɪt ]", pos:"prep.", zh:"儘管", tip:"= in spite of，後接名詞。"},
+ {g:66,t:"syn", w:"notwithstanding", kk:"[ ,nɑtwɪθ`stændɪŋ ]", pos:"prep.", zh:"儘管", tip:"很正式的儘管。"},
+ {g:67,t:"head", w:"lifestyle", kk:"[ `laɪf,staɪl ]", pos:"n.", zh:"生活方式", tip:"life + style。a healthy lifestyle。"},
+ {g:68,t:"head", w:"somehow", kk:"[ `sʌm,hau ]", pos:"adv.", zh:"不知怎麼的；設法", tip:"some + how → 用某種方法／不知為何。"},
+ {g:68,t:"syn", w:"somewhat", kk:"[ `sʌm,(h)wɑt ]", pos:"adv.", zh:"稍微，有幾分", tip:"some + what → 有點。放在形容詞前。"},
+ {g:69,t:"head", w:"original", kk:"[ ə`rɪdʒənḷ ]", pos:"a./n.", zh:"原來的；原創的；原著", tip:"origin + al → 最初的、原創的。"},
+ {g:69,t:"deriv", w:"origin", kk:"[ `ɔrədʒɪn ]", pos:"n.", zh:"起源；出身", tip:"核心字。"},
+ {g:69,t:"deriv", w:"originality", kk:"[ ə,rɪdʒə`nælətɪ ]", pos:"n.", zh:"創意", tip:"original 的名詞。"},
+ {g:69,t:"deriv", w:"originate", kk:"[ ə`rɪdʒə,net ]", pos:"vi.", zh:"源自", tip:"originate from = 起源於。"},
+ {g:69,t:"syn", w:"initial", kk:"[ ɪ`nɪʃəl ]", pos:"a.", zh:"最初的", tip:"一開始的、初始的。"},
+ {g:69,t:"syn", w:"innovative", kk:"[ `ɪno,vetɪv ]", pos:"a.", zh:"創新的", tip:"innovate 的形容詞。"},
+ {g:69,t:"deriv", w:"originally", kk:"[ ə`rɪdʒənḷɪ ]", pos:"adv.", zh:"原本；最初地", tip:"= in the beginning。"},
+ {g:69,t:"syn", w:"eventually", kk:"[ ɪ`vɛntʃuəlɪ ]", pos:"adv.", zh:"最後", tip:"反義：最終、到頭來。"},
+ {g:70,t:"head", w:"additional", kk:"[ ə`dɪʃənḷ ]", pos:"a.", zh:"額外的；另加的", tip:"= extra。add 的形容詞。"},
+ {g:70,t:"deriv", w:"add", kk:"[ æd ]", pos:"vt.&vi.", zh:"增加", tip:"核心字。"},
+ {g:70,t:"deriv", w:"addition", kk:"[ ə`dɪʃən ]", pos:"n.", zh:"增加", tip:"in addition = 除此之外。"},
+ {g:70,t:"deriv", w:"additionally", kk:"[ ə`dɪʃənḷɪ ]", pos:"adv.", zh:"除此之外", tip:"= in addition = on top of that。"},
+ {g:70,t:"syn", w:"furthermore", kk:"[ `fɝðɚ,mor ]", pos:"adv.", zh:"而且", tip:"further + more。"},
+ {g:70,t:"syn", w:"moreover", kk:"[ mor`ovɚ ]", pos:"adv.", zh:"而且", tip:"more + over → 此外。"},
+ {g:71,t:"head", w:"advantage", kk:"[ əd`væntɪdʒ ]", pos:"n.", zh:"優勢；優點；益處", tip:"take advantage of = 利用／占便宜。"},
+ {g:71,t:"syn", w:"disadvantage", kk:"[ ,dɪsəd`væntɪdʒ ]", pos:"n.", zh:"缺點", tip:"反義：dis + advantage。"},
+ {g:72,t:"head", w:"specific", kk:"[ spɪ`sɪfɪk ]", pos:"a.", zh:"特定的；特有的；明確的", tip:"be specific about = 明確說明。"},
+ {g:72,t:"deriv", w:"specify", kk:"[ `spɛsə,faɪ ]", pos:"vt.", zh:"具體指出", tip:"specific 的動詞。"},
+ {g:72,t:"syn", w:"particular", kk:"[ pɚ`tɪkjəlɚ ]", pos:"a.", zh:"特定的", tip:"in particular = 尤其。"},
+ {g:72,t:"syn", w:"accurate", kk:"[ `ækjərɪt ]", pos:"a.", zh:"精確的", tip:"準確無誤的。"},
+ {g:72,t:"syn", w:"general", kk:"[ `dʒɛnərəl ]", pos:"a.", zh:"一般的；籠統的", tip:"反義：一般的、大概的。"},
+ {g:72,t:"deriv", w:"specifically", kk:"[ spɪ`sɪfɪklɪ ]", pos:"adv.", zh:"尤其，特別地", tip:"specific 的副詞。"},
+ {g:72,t:"syn", w:"specially", kk:"[ `spɛʃəlɪ ]", pos:"adv.", zh:"特別地", tip:"special 的副詞。"},
+ {g:72,t:"syn", w:"particularly", kk:"[ pɚ`tɪkjəlɚlɪ ]", pos:"adv.", zh:"特別地", tip:"particular 的副詞。"},
+ {g:73,t:"head", w:"destroy", kk:"[ dɪs`trɔɪ ]", pos:"vt.", zh:"毀壞；破壞", tip:"de（去除）+ stroy（建造）→ 摧毀。"},
+ {g:73,t:"deriv", w:"destruction", kk:"[ dɪ`strʌkʃən ]", pos:"n.", zh:"破壞", tip:"destroy 的名詞。"},
+ {g:73,t:"deriv", w:"destructive", kk:"[ dɪ`strʌktɪv ]", pos:"a.", zh:"有破壞力的", tip:"destroy 的形容詞。"},
+ {g:73,t:"syn", w:"damage", kk:"[ `dæmɪdʒ ]", pos:"n.&vt.", zh:"破壞，損害", tip:"部分損壞。"},
+ {g:73,t:"syn", w:"ruin", kk:"[ `ruɪn ]", pos:"vt.", zh:"破壞，毀掉", tip:"毀掉名聲、計畫。"},
+ {g:73,t:"syn", w:"restore", kk:"[ rɪ`stor ]", pos:"vt.", zh:"重建，恢復", tip:"反義：re（再）+ store → 復原。"},
+ {g:74,t:"head", w:"column", kk:"[ `kɑləm ]", pos:"n.", zh:"圓柱；專欄", tip:"n 不發音。報紙 column = 專欄。"},
+ {g:74,t:"deriv", w:"columnist", kk:"[ `kɑləmnɪst ]", pos:"n.", zh:"專欄作家", tip:"這裡的 n 要發音。"},
+ {g:75,t:"head", w:"mission", kk:"[ `mɪʃən ]", pos:"n.", zh:"任務", tip:"be on a mission = 執行任務。"},
+ {g:75,t:"deriv", w:"missionary", kk:"[ `mɪʃən,ɛrɪ ]", pos:"n.", zh:"傳教士", tip:"mission + ary（人）。"},
+ {g:76,t:"head", w:"reveal", kk:"[ rɪ`vil ]", pos:"vt.", zh:"透露，揭露", tip:"re + veal（面紗）→ 掀開面紗 = 揭露。"},
+ {g:76,t:"deriv", w:"revelation", kk:"[ ,rɛvḷ`eʃən ]", pos:"n.", zh:"揭示；披露", tip:"reveal 的名詞。"},
+ {g:76,t:"syn", w:"conceal", kk:"[ kən`sil ]", pos:"vt.", zh:"隱瞞", tip:"反義：藏起來。"},
+ {g:77,t:"head", w:"tropical", kk:"[ `trɑpɪkḷ ]", pos:"a.", zh:"熱帶的", tip:"the tropical zone = 熱帶地區。"},
+ {g:77,t:"syn", w:"subtropical", kk:"[ ,sʌb`trɑpɪkḷ ]", pos:"a.", zh:"亞熱帶的", tip:"sub（次）+ tropical。"},
+ {g:78,t:"head", w:"agriculture", kk:"[ `ægrɪ,kʌltʃɚ ]", pos:"n.", zh:"農業", tip:"agri（田地）+ culture（培育）。"},
+ {g:78,t:"deriv", w:"agricultural", kk:"[ ,ægrɪ`kʌltʃərəl ]", pos:"a.", zh:"農業的", tip:"agriculture 的形容詞。"},
+ {g:78,t:"syn", w:"farming", kk:"[ `fɑrmɪŋ ]", pos:"n.", zh:"農業，務農", tip:"farm + ing。"},
+ {g:79,t:"head", w:"drag", kk:"[ dræg ]", pos:"vt./n.", zh:"拖曳；（空氣）阻力", tip:"用力拖；也指飛機的空氣阻力。"},
+ {g:79,t:"syn", w:"pull", kk:"[ pul ]", pos:"vt.", zh:"拉，拖", tip:"反義 push（推）。"},
+ {g:79,t:"syn", w:"tow", kk:"[ to ]", pos:"vt.", zh:"拉，拖（拖吊）", tip:"tow truck = 拖車。"},
+ {g:79,t:"syn", w:"haul", kk:"[ hɔl ]", pos:"vt.", zh:"拉，拖（費力搬運）", tip:"費力地拖、搬運。"},
+ {g:80,t:"head", w:"drugstore", kk:"[ `drʌg,stor ]", pos:"n.", zh:"藥妝店", tip:"drug + store。"},
+ {g:80,t:"deriv", w:"drug", kk:"[ drʌg ]", pos:"n.", zh:"藥物；毒品", tip:"一字兩義，看情境。"},
+ {g:80,t:"syn", w:"cough", kk:"[ kɔf ]", pos:"vi.&n.", zh:"咳嗽", tip:"gh 不發音，唸「摳夫」。"},
+ {g:80,t:"syn", w:"dizzy", kk:"[ `dɪzɪ ]", pos:"a.", zh:"暈眩的", tip:"頭暈目眩。"},
+ {g:81,t:"head", w:"tasty", kk:"[ `testɪ ]", pos:"a.", zh:"好吃的", tip:"taste + y → 有味道 = 好吃。"},
+ {g:81,t:"deriv", w:"taste", kk:"[ test ]", pos:"n./vt./vi.", zh:"味道；品嚐；嚐起來", tip:"核心字。"},
+ {g:81,t:"syn", w:"delicious", kk:"[ dɪ`lɪʃəs ]", pos:"a.", zh:"好吃的", tip:"美味的。"},
+ {g:81,t:"syn", w:"yummy", kk:"[ `jʌmɪ ]", pos:"a.", zh:"好吃的（口語）", tip:"小朋友常說的好吃。"},
+ {g:82,t:"head", w:"weapon", kk:"[ `wɛpən ]", pos:"n.", zh:"武器", tip:"a nuclear weapon = 核武。"},
+ {g:83,t:"head", w:"anxious", kk:"[ `æŋkʃəs ]", pos:"a.", zh:"焦慮的；渴望的", tip:"be anxious about = 焦慮；be anxious to V = 渴望。"},
+ {g:83,t:"deriv", w:"anxiously", kk:"[ `æŋkʃəslɪ ]", pos:"adv.", zh:"焦急地", tip:"anxious 的副詞。"},
+ {g:83,t:"deriv", w:"anxiety", kk:"[ æŋ`zaɪətɪ ]", pos:"n.", zh:"焦慮", tip:"發音變 æŋ`zaɪ，小心。"},
+ {g:83,t:"syn", w:"worried", kk:"[ `wɝɪd ]", pos:"a.", zh:"擔心的", tip:"= anxious about。"},
+ {g:83,t:"syn", w:"apprehensive", kk:"[ ,æprɪ`hɛnsɪv ]", pos:"a.", zh:"憂慮的", tip:"對未來不安。"},
+ {g:83,t:"syn", w:"longing", kk:"[ `lɔŋɪŋ ]", pos:"a.", zh:"渴望的", tip:"long for = 渴望。"},
+ {g:83,t:"syn", w:"eager", kk:"[ `igɚ ]", pos:"a.", zh:"渴望的", tip:"be eager to V = 渴望。"},
+ {g:84,t:"head", w:"flash", kk:"[ flæʃ ]", pos:"n./vt./vi.", zh:"閃光；（使）閃光", tip:"相機閃光燈就是 flash。"},
+ {g:84,t:"syn", w:"blaze", kk:"[ blez ]", pos:"vi./n.", zh:"閃耀，燃燒；大火", tip:"熊熊燃燒。"},
+ {g:84,t:"syn", w:"flesh", kk:"[ flɛʃ ]", pos:"n.", zh:"（人或動物的）肉", tip:"和 flash 只差母音！flesh = 肉。"},
+ {g:84,t:"deriv", w:"flashlight", kk:"[ `flæʃ,laɪt ]", pos:"n.", zh:"手電筒", tip:"flash + light。"},
+ {g:84,t:"syn", w:"torch", kk:"[ tɔrtʃ ]", pos:"n.", zh:"火把；（英）手電筒", tip:"火把。"},
+ {g:84,t:"syn", w:"lantern", kk:"[ `læntɚn ]", pos:"n.", zh:"燈籠", tip:"提燈、燈籠。"},
+ {g:85,t:"head", w:"naked", kk:"[ `nekɪd ]", pos:"a.", zh:"赤裸的", tip:"to the naked eye = 用肉眼看。"},
+ {g:85,t:"syn", w:"nude", kk:"[ njud ]", pos:"a.", zh:"裸的", tip:"多用於藝術、人體。"},
+ {g:85,t:"syn", w:"bare", kk:"[ bɛr ]", pos:"a.", zh:"裸露的", tip:"bare feet = 赤腳。"},
+ {g:86,t:"head", w:"sink", kk:"[ sɪŋk ]", pos:"n./vi.", zh:"（廚房）水槽；下沉", tip:"三態 sink, sank, sunk。"},
+ {g:86,t:"syn", w:"float", kk:"[ flot ]", pos:"vi.", zh:"漂浮", tip:"反義：浮起來。"},
+ {g:87,t:"head", w:"passenger", kk:"[ `pæsṇdʒɚ ]", pos:"n.", zh:"乘客", tip:"pass（通過）→ 搭車的人。"},
+ {g:87,t:"syn", w:"rider", kk:"[ `raɪdɚ ]", pos:"n.", zh:"乘坐者，騎士", tip:"ride + er。"},
+ {g:88,t:"head", w:"lock", kk:"[ lɑk ]", pos:"n./vt.", zh:"鎖；鎖好", tip:"核心字。"},
+ {g:88,t:"deriv", w:"lockable", kk:"[ `lɑkəbḷ ]", pos:"a.", zh:"可鎖起來的", tip:"lock + able。"},
+ {g:88,t:"deriv", w:"locker", kk:"[ `lɑkɚ ]", pos:"n.", zh:"置物櫃", tip:"學校的 locker。"},
+ {g:88,t:"syn", w:"unlock", kk:"[ ʌn`lɑk ]", pos:"vt.", zh:"開鎖", tip:"反義：un + lock。"},
+ {g:89,t:"head", w:"juicy", kk:"[ `dʒusɪ ]", pos:"a.", zh:"多汁的", tip:"juice + y。"},
+ {g:89,t:"deriv", w:"juice", kk:"[ dʒus ]", pos:"n.", zh:"果汁", tip:"核心字。"},
+ {g:90,t:"head", w:"neat", kk:"[ nit ]", pos:"a.", zh:"整齊的，整潔的", tip:"neat and tidy = 乾淨整潔。"},
+ {g:90,t:"syn", w:"tidy", kk:"[ `taɪdɪ ]", pos:"a./vt./vi.", zh:"整潔的；整理", tip:"tidy up = 整理。"},
+ {g:90,t:"syn", w:"sloppy", kk:"[ `slɑpɪ ]", pos:"a.", zh:"懶散的；草率的", tip:"反義：邋遢、隨便。"},
+ {g:90,t:"syn", w:"untidy", kk:"[ ʌn`taɪdɪ ]", pos:"a.", zh:"凌亂的", tip:"反義：un + tidy。"},
+ {g:91,t:"head", w:"playful", kk:"[ `plefəl ]", pos:"a.", zh:"愛玩的，貪玩的", tip:"play + ful。"},
+ {g:91,t:"head", w:"skillful", kk:"[ `skɪlfəl ]", pos:"a.", zh:"擅長的；高明的", tip:"skill + ful。be skillful at = 擅長。"},
+ {g:91,t:"deriv", w:"skillfully", kk:"[ `skɪlfəlɪ ]", pos:"adv.", zh:"巧妙地", tip:"skillful 的副詞。"},
+ {g:91,t:"syn", w:"unskillful", kk:"[ ʌn`skɪlfəl ]", pos:"a.", zh:"技術不好的", tip:"反義：un + skillful。"},
+ {g:91,t:"head", w:"skinny", kk:"[ `skɪnɪ ]", pos:"a.", zh:"皮包骨的", tip:"skin（皮）→ 瘦到剩皮（偏負面）。"},
+ {g:91,t:"syn", w:"bony", kk:"[ `bonɪ ]", pos:"a.", zh:"骨瘦如柴的；（魚）多刺的", tip:"bone + y。"},
+ {g:91,t:"syn", w:"thin", kk:"[ θɪn ]", pos:"a.", zh:"瘦的", tip:"中性的瘦。"},
+ {g:91,t:"syn", w:"slim", kk:"[ slɪm ]", pos:"a.", zh:"苗條的；微小的", tip:"偏正面的苗條。"},
+ {g:91,t:"syn", w:"slender", kk:"[ `slɛndɚ ]", pos:"a.", zh:"窈窕的，苗條的", tip:"身材修長好看。"},
+ {g:91,t:"head", w:"downtown", kk:"[ ,daun`taun ]", pos:"a./adv.", zh:"市中心的；在市區", tip:"作副詞前面不加介系詞：go downtown（非 go to downtown）。"},
+];
+VOCAB.forEach((v,i)=>v.id=i);
+const UNITS=[
+  {key:"u1",label:"Unit 01",from:1,to:29},
+  {key:"u2",label:"Unit 02",from:30,to:55},
+  {key:"u3",label:"Unit 03",from:56,to:90},
+  {key:"u4",label:"Unit 04*",from:91,to:91}
+];
+function unitOf(gid){ for(const u of UNITS){ if(gid>=u.from&&gid<=u.to) return u.key; } return "all"; }
+
+/* ---------- 進度儲存（存在瀏覽器，沒有也能用） ---------- */
+const SKEY="vocab_l3u01_v1";
+let progress={};
+try{ progress=JSON.parse(localStorage.getItem(SKEY))||{}; }catch(e){ progress={}; }
+function save(){ try{ localStorage.setItem(SKEY,JSON.stringify(progress)); }catch(e){} }
+function statusOf(id){ return progress[id]||"new"; } // new / know / learn
+
+/* ---------- 狀態 ---------- */
+let curGroup="all", curStatus="all", curSearch="", curUnit="all";
+let deck=[], idx=0, flipped=false;
+
+/* ---------- 篩選 ---------- */
+function buildDeck(){
+  const s=curSearch.trim().toLowerCase();
+  deck=VOCAB.filter(v=>{
+    if(curUnit!=="all" && unitOf(v.g)!==curUnit) return false;
+    if(curGroup!=="all" && v.g!==curGroup) return false;
+    if(curStatus==="learn" && statusOf(v.id)!=="learn") return false;
+    if(curStatus==="new" && statusOf(v.id)!=="new") return false;
+    if(s && !(v.w.toLowerCase().includes(s)||v.zh.includes(s))) return false;
+    return true;
+  });
+  if(idx>=deck.length) idx=0;
+  flipped=false;
+  renderDeck();
+}
+
+/* ---------- 單字卡畫面 ---------- */
+const deckArea=document.getElementById("deckArea");
+const deckCount=document.getElementById("deckCount");
+function renderDeck(){
+  if(deck.length===0){
+    deckArea.innerHTML='<div class="empty"><div class="big">🔍</div>這個條件下沒有單字<br>換個組別或清除搜尋看看</div>';
+    deckCount.textContent="0 / 0";
+    return;
+  }
+  const v=deck[idx];
+  const st=statusOf(v.id);
+  const typeLabel={head:"主單字",deriv:"衍生字",syn:"同/反義"}[v.t];
+  deckCount.textContent=(idx+1)+" / "+deck.length;
+  deckArea.innerHTML=`
+   <div class="scene">
+    <div class="card ${flipped?'flipped':''}" id="theCard">
+      <div class="face front">
+        <div class="tagrow">
+          <span class="gtag">${GROUPS[v.g-1]}</span>
+          <span class="ttag ${v.t}">${typeLabel}</span>
+        </div>
+        <div class="center">
+          <div class="word en">${v.w}</div>
+          <div class="kk">${v.kk}</div>
+          <button class="speak" id="speakBtn">🔊 聽發音</button>
+        </div>
+        <div class="hint">👆 點卡片翻到背面</div>
+      </div>
+      <div class="face back">
+        <div class="tagrow">
+          <span class="gtag">${GROUPS[v.g-1]}</span>
+          <span class="ttag ${v.t}">${typeLabel}</span>
+        </div>
+        <div class="center">
+          <div class="pos">${v.pos}</div>
+          <div class="zh">${v.zh}</div>
+          <div class="tipbox">
+            <div class="lbl">💡 記憶技巧</div>
+            <p>${v.tip}</p>
+          </div>
+        </div>
+        <div class="markrow">
+          <button class="know ${st==='know'?'on':''}" id="knowBtn">✓ 我學會了</button>
+          <button class="learn ${st==='learn'?'on':''}" id="learnBtn">↻ 要再加強</button>
+        </div>
+      </div>
+    </div>
+   </div>`;
+  const card=document.getElementById("theCard");
+  card.addEventListener("click",e=>{
+    if(e.target.closest("#speakBtn")||e.target.closest("#knowBtn")||e.target.closest("#learnBtn")) return;
+    flipped=!flipped; card.classList.toggle("flipped");
+  });
+  document.getElementById("speakBtn").addEventListener("click",()=>speak(v.w));
+  document.getElementById("knowBtn").addEventListener("click",()=>{
+    progress[v.id]=(st==="know")?"new":"know"; save(); renderDeck(); refreshStats();
+  });
+  document.getElementById("learnBtn").addEventListener("click",()=>{
+    progress[v.id]=(st==="learn")?"new":"learn"; save(); renderDeck(); refreshStats();
+  });
+}
+function go(n){ if(deck.length===0)return; idx=(idx+n+deck.length)%deck.length; flipped=false; renderDeck(); }
+document.getElementById("prevBtn").onclick=()=>go(-1);
+document.getElementById("nextBtn").onclick=()=>go(1);
+document.getElementById("shuffleBtn").onclick=()=>{
+  for(let i=deck.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[deck[i],deck[j]]=[deck[j],deck[i]];}
+  idx=0;flipped=false;renderDeck();
+};
+
+/* ---------- 發音（瀏覽器語音，美式英文） ---------- */
+let enVoice=null;
+function pickVoice(){
+  const vs=speechSynthesis.getVoices();
+  enVoice=vs.find(v=>v.lang==="en-US")||vs.find(v=>v.lang&&v.lang.startsWith("en"))||null;
+}
+if("speechSynthesis" in window){ pickVoice(); speechSynthesis.onvoiceschanged=pickVoice; }
+function speak(word){
+  if(!("speechSynthesis" in window)) return;
+  speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(word.replace(/^the\s+/i,""));
+  u.lang="en-US"; u.rate=.85; u.volume=1; u.pitch=1; if(enVoice)u.voice=enVoice;
+  speechSynthesis.speak(u);
+}
+
+/* ---------- 篩選 UI ---------- */
+const groupChips=document.getElementById("groupChips");
+const unitChips=document.getElementById("unitChips");
+function renderUnitChips(){
+  let h='<button class="chip'+(curUnit==="all"?" on":"")+'" data-u="all">全部單元</button>';
+  UNITS.forEach(u=>{ h+='<button class="chip'+(curUnit===u.key?" on":"")+'" data-u="'+u.key+'">'+u.label+'</button>'; });
+  unitChips.innerHTML=h;
+}
+function renderGroupChips(){
+  let h='<button class="chip'+(curGroup==="all"?" on":"")+'" data-g="all">全部</button>';
+  GROUPS.forEach((g,i)=>{ const gid=i+1; if(curUnit!=="all"&&unitOf(gid)!==curUnit)return; h+='<button class="chip'+(curGroup===gid?" on":"")+'" data-g="'+gid+'">'+g+'</button>'; });
+  groupChips.innerHTML=h;
+}
+renderUnitChips(); renderGroupChips();
+unitChips.addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b)return;
+  curUnit=b.dataset.u; curGroup="all"; idx=0;
+  renderUnitChips(); renderGroupChips(); buildDeck();
+});
+groupChips.addEventListener("click",e=>{
+  const b=e.target.closest(".chip"); if(!b)return;
+  curGroup=b.dataset.g==="all"?"all":+b.dataset.g;
+  renderGroupChips(); idx=0; buildDeck();
+});
+document.querySelectorAll(".statuswrap .sbtn").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll(".statuswrap .sbtn").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on"); curStatus=b.dataset.st; idx=0; buildDeck();
+  };
+});
+document.getElementById("searchInput").addEventListener("input",e=>{
+  curSearch=e.target.value; idx=0; buildDeck();
+});
+
+/* ---------- 頂部統計 ---------- */
+function refreshStats(){
+  const total=VOCAB.length;
+  let know=0,learn=0;
+  VOCAB.forEach(v=>{const s=statusOf(v.id); if(s==="know")know++; else if(s==="learn")learn++;});
+  const pct=Math.round(know/total*100);
+  document.getElementById("pTotal").textContent=total;
+  document.getElementById("pKnow").textContent=know;
+  document.getElementById("pLearn").textContent=learn;
+  document.getElementById("ring").style.setProperty("--p",pct);
+  document.getElementById("ringPct").textContent=pct+"%";
+  const done=know;
+  document.getElementById("statMain").textContent = done===total?"全部學會了！太強了 🎉":(done===0?"開始背單字吧！":"已學會 "+done+" 個，繼續加油！");
+  // progress page
+  document.getElementById("ovKnow").textContent=know;
+  document.getElementById("ovLearn").textContent=learn;
+  document.getElementById("ovNew").textContent=total-know-learn;
+  renderGroupProg();
+  renderLearnList();
+}
+function renderGroupProg(){
+  const box=document.getElementById("groupProg");
+  box.innerHTML=GROUPS.map((g,i)=>{
+    const gid=i+1;
+    const words=VOCAB.filter(v=>v.g===gid);
+    const known=words.filter(v=>statusOf(v.id)==="know").length;
+    const pct=Math.round(known/words.length*100);
+    return `<div class="grow"><span class="gn">${g}</span>
+      <span class="gbar"><i style="width:${pct}%"></i></span>
+      <span class="gp">${pct}%</span></div>`;
+  }).join("");
+}
+function renderLearnList(){
+  const box=document.getElementById("learnList");
+  const items=VOCAB.filter(v=>statusOf(v.id)==="learn");
+  if(items.length===0){ box.innerHTML='<p style="font-size:15px;color:#a7abc7;">目前沒有，繼續加油！</p>'; return; }
+  box.innerHTML=items.map(v=>`<span class="wtag en" title="${v.zh}">${v.w}</span>`).join("");
+}
+
+/* ---------- 分頁切換 ---------- */
+document.querySelectorAll("nav.tabs button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("nav.tabs button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));
+    const map={card:"sec-card",quiz:"sec-quiz",prog:"sec-prog"};
+    document.getElementById(map[b.dataset.tab]).classList.add("on");
+    if(b.dataset.tab==="prog") refreshStats();
+    if(b.dataset.tab==="quiz") resetQuizToSetup();
+  };
+});
+
+/* ---------- 測驗 ---------- */
+let quizMode="zh2en", quizScope="all", quizList=[], qi=0, qScore=0, answered=false;
+const quizScopeSel=document.getElementById("quizScope");
+quizScopeSel.innerHTML='<option value="all">全部單字</option>'+
+  UNITS.map(u=>'<option value="unit:'+u.key+'">'+u.label+' 全部</option>').join("")+
+  GROUPS.map((g,i)=>`<option value="${i+1}">${g}</option>`).join("")+
+  '<option value="learn">只考「要加強」</option>';
+document.getElementById("qmodes").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  document.querySelectorAll("#qmodes button").forEach(x=>x.classList.remove("on"));
+  b.classList.add("on"); quizMode=b.dataset.m;
+});
+quizScopeSel.onchange=e=>quizScope=e.target.value;
+
+function poolForScope(){
+  if(quizScope==="all") return VOCAB.slice();
+  if(quizScope==="learn") return VOCAB.filter(v=>statusOf(v.id)==="learn");
+  if(quizScope.indexOf("unit:")===0){ const uk=quizScope.slice(5); return VOCAB.filter(v=>unitOf(v.g)===uk); }
+  return VOCAB.filter(v=>v.g===+quizScope);
+}
+document.getElementById("startQuiz").onclick=()=>{
+  let pool=poolForScope();
+  if(pool.length<4){ alert("這個範圍的單字太少（至少要 4 個才能出選擇題），換個範圍試試～"); return; }
+  for(let i=pool.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[pool[i],pool[j]]=[pool[j],pool[i]];}
+  quizList=pool.slice(0,Math.min(10,pool.length));
+  qi=0; qScore=0;
+  document.getElementById("quizSetup").style.display="none";
+  document.getElementById("quizResult").style.display="none";
+  document.getElementById("quizPlay").style.display="block";
+  showQuestion();
+};
+function resetQuizToSetup(){
+  document.getElementById("quizSetup").style.display="block";
+  document.getElementById("quizPlay").style.display="none";
+  document.getElementById("quizResult").style.display="none";
+}
+function showQuestion(){
+  answered=false;
+  const v=quizList[qi];
+  document.getElementById("qProgress").textContent=`第 ${qi+1} 題 / 共 ${quizList.length} 題`;
+  document.getElementById("qScoreLive").textContent="答對 "+qScore;
+  document.getElementById("qBarFill").style.width=(qi/quizList.length*100)+"%";
+  document.getElementById("qFeedback").textContent="";
+  document.getElementById("qNext").classList.remove("show");
+  document.getElementById("qNext").textContent = qi===quizList.length-1?"看結果 ›":"下一題 ›";
+  const body=document.getElementById("qBody");
+
+  if(quizMode==="spell"){
+    body.innerHTML=`
+      <div class="qprompt">
+        <div class="qzh">${v.zh}</div>
+        <div class="qkk">${v.kk}</div>
+        <button class="qspeak" id="qSpeak">🔊 聽發音</button>
+        <div class="qask">請把英文單字拼出來</div>
+      </div>
+      <div class="spellwrap">
+        <input id="spellInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="在這裡輸入…" />
+        <div class="spellhint">提示：開頭是 <b>${v.w[0]}</b>，共 ${v.w.replace(/[^a-zA-Z]/g,"").length} 個字母　<button id="checkSpell" style="border:0;background:var(--violet);color:#fff;font-family:inherit;font-weight:700;padding:6px 16px;border-radius:10px;cursor:pointer;">送出答案</button></div>
+      </div>`;
+    document.getElementById("qSpeak").onclick=()=>speak(v.w);
+    const inp=document.getElementById("spellInput"); inp.focus();
+    const check=()=>{
+      if(answered)return;
+      const ans=inp.value.trim().toLowerCase().replace(/^the\s+/,"");
+      const correct=v.w.toLowerCase().replace(/^the\s+/,"");
+      markSpell(ans===correct, v, inp);
+    };
+    document.getElementById("checkSpell").onclick=check;
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")check();});
+    return;
+  }
+
+  // choice modes
+  const askEnglish = quizMode==="en2zh"; // 題目給英文，選中文
+  let promptHtml;
+  if(askEnglish){
+    promptHtml=`<div class="qword en">${v.w}</div><div class="qkk">${v.kk}</div>
+      <button class="qspeak" id="qSpeak">🔊 聽發音</button>
+      <div class="qask">選出正確的中文意思</div>`;
+  }else{
+    promptHtml=`<div class="qzh">${v.zh}</div><div class="qask">選出正確的英文單字</div>`;
+  }
+  // build options
+  const pool=VOCAB.filter(x=>x.id!==v.id);
+  const wrongs=[];
+  const used=new Set();
+  while(wrongs.length<3 && pool.length){
+    const pick=pool[Math.floor(Math.random()*pool.length)];
+    const key=askEnglish?pick.zh:pick.w;
+    if(used.has(key)){continue;}
+    used.add(key); wrongs.push(pick);
+    if(used.size>50)break;
+  }
+  const optsData=[...wrongs,v].sort(()=>Math.random()-0.5);
+  const optsHtml=optsData.map(o=>{
+    const label=askEnglish?o.zh:o.w;
+    return `<button class="opt ${askEnglish?'':'en'}" data-correct="${o.id===v.id?1:0}">${label}</button>`;
+  }).join("");
+  body.innerHTML=`<div class="qprompt">${promptHtml}</div><div class="opts">${optsHtml}</div>`;
+  if(askEnglish) document.getElementById("qSpeak").onclick=()=>speak(v.w);
+  body.querySelectorAll(".opt").forEach(btn=>{
+    btn.onclick=()=>{
+      if(answered)return; answered=true;
+      const right=btn.dataset.correct==="1";
+      body.querySelectorAll(".opt").forEach(b=>{
+        b.disabled=true;
+        if(b.dataset.correct==="1")b.classList.add("correct");
+      });
+      if(right){ qScore++; document.getElementById("qFeedback").style.color="var(--mint)"; document.getElementById("qFeedback").textContent="答對了！ 🎉"; }
+      else{ btn.classList.add("wrong"); document.getElementById("qFeedback").style.color="#d24b4b"; document.getElementById("qFeedback").textContent="正解：「"+(askEnglish?v.zh:v.w)+"」"; }
+      document.getElementById("qScoreLive").textContent="答對 "+qScore;
+      if(!right){ progress[v.id]="learn"; save(); }
+      document.getElementById("qNext").classList.add("show");
+    };
+  });
+}
+function markSpell(right,v,inp){
+  answered=true; inp.disabled=true;
+  if(right){ qScore++; inp.style.borderColor="var(--mint)"; document.getElementById("qFeedback").style.color="var(--mint)"; document.getElementById("qFeedback").textContent="拼對了！ 🎉"; }
+  else{ inp.style.borderColor="#e56767"; document.getElementById("qFeedback").style.color="#d24b4b"; document.getElementById("qFeedback").innerHTML='正解：<b class="en">'+v.w+'</b>'; progress[v.id]="learn"; save(); }
+  document.getElementById("qScoreLive").textContent="答對 "+qScore;
+  document.getElementById("qNext").classList.add("show");
+}
+document.getElementById("qNext").onclick=()=>{
+  qi++;
+  if(qi>=quizList.length){ showResult(); }
+  else showQuestion();
+};
+function showResult(){
+  document.getElementById("qBarFill").style.width="100%";
+  document.getElementById("quizPlay").style.display="none";
+  const r=document.getElementById("quizResult"); r.style.display="block";
+  const total=quizList.length, pct=Math.round(qScore/total*100);
+  document.getElementById("rScore").textContent=qScore+"/"+total;
+  let msg,sub;
+  if(pct===100){msg="滿分！完全記住了 🏆";sub="這一輪的單字你都掌握了，換個範圍再挑戰吧";}
+  else if(pct>=80){msg="很棒！快熟透了 💪";sub="錯的字已幫你標成「要加強」，回單字卡複習一下就完美";}
+  else if(pct>=50){msg="有進步空間，別氣餒 🌱";sub="錯的字已標記起來，先把「要加強」的複習一輪再測";}
+  else{msg="沒關係，多看幾次就會了 🤝";sub="回單字卡把記憶技巧看熟，我們慢慢來";}
+  document.getElementById("rMsg").textContent=msg;
+  document.getElementById("rSub").textContent=sub;
+  refreshStats();
+}
+document.getElementById("rRetry").onclick=()=>document.getElementById("startQuiz").click();
+document.getElementById("rBack").onclick=resetQuizToSetup;
+
+/* ---------- 重置 ---------- */
+document.getElementById("resetBtn").onclick=()=>{
+  if(confirm("確定要清除所有「學會 / 要加強」的紀錄嗎？此動作無法復原。")){
+    progress={}; save(); refreshStats(); buildDeck();
+  }
+};
+
+/* ---------- 啟動 ---------- */
+buildDeck();
+refreshStats();
+</script>
+</body>
+</html>
